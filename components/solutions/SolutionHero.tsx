@@ -1,20 +1,10 @@
-"use client";
-
-import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { SolutionImage, type SolutionImageSource } from "./SolutionImage";
+import { homepageSolutionConcept } from "@/lib/homepage-solution-imagery";
+import type { HeroAnnotation } from "@/lib/solution-image-annotations";
+import styles from "./SolutionHero.module.css";
 import { WhatsAppCTA } from "@/components/shared/WhatsAppCTA";
 import { buttonVariants } from "@/components/ui/button";
-import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-
-type Annotation = { label: string };
-
-const ANCHORS = [
-  { pos: "left-[6%] top-[14%]", reverse: false },
-  { pos: "right-[6%] top-[20%]", reverse: true },
-  { pos: "left-[8%] bottom-[18%]", reverse: false },
-  { pos: "right-[8%] bottom-[13%]", reverse: true },
-];
 
 export function SolutionHero({
   name,
@@ -24,85 +14,86 @@ export function SolutionHero({
   image,
   annotations,
   hasProducts = true,
+  hasProject = false,
 }: {
   name: string;
   headline: string;
   subcopy?: string | null;
   waMessage?: string | null;
-  image: { url: string | null; alt: string | null };
-  annotations: Annotation[];
+  image: SolutionImageSource;
+  annotations: HeroAnnotation[];
   hasProducts?: boolean;
+  hasProject?: boolean;
 }) {
-  const reduce = useReducedMotion();
-  const callouts = annotations.filter((a) => a.label).slice(0, 4);
+  const meeting = image.slug === "smart-meeting-room";
+  const split = meeting || hasProject;
+  const concept = homepageSolutionConcept(image);
+  const hasImage = !!(concept || image.hero_image_path || image.hero_image_url_ext);
+  const notes = annotations.filter(annotation => !annotation.pin);
 
   return (
-    <section className="container pb-compact pt-6">
-      <p className="mono-label text-accent-text">SOLUTION — {name.toUpperCase()}</p>
-      <h1 className="display-xl mt-4 max-w-[22ch] text-balance">{headline}</h1>
-      {subcopy ? (
-        <p className="body-lg mt-5 max-w-[58ch] text-muted-foreground">{subcopy}</p>
-      ) : null}
-
-      <div className="mt-7 flex flex-wrap items-center gap-3">
-        <WhatsAppCTA
-          context="solution"
-          name={name}
-          message={waMessage ?? undefined}
-          label="Minta Penawaran"
-          emphasis="orbit"
-          size="lg"
-        />
-        {hasProducts ? (
-          <a href="#produk-terkait" className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}>
-            Lihat Produk Terkait
-          </a>
+    <section className={cn("container pb-compact pt-6", split && "grid items-center gap-8 pb-14 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:pb-20 lg:pt-10")}>
+      <div>
+        <p className="mono-label text-accent-text">{split ? name : `SOLUTION — ${name.toUpperCase()}`}</p>
+        <h1 className="display-xl mt-4 max-w-[22ch] text-balance">{headline}</h1>
+        {subcopy ? (
+          <p className="body-lg mt-5 max-w-[58ch] text-muted-foreground">{subcopy}</p>
         ) : null}
-      </div>
 
-      {image.url ? (
-        <figure className="relative mt-10 aspect-[16/11] overflow-hidden rounded-[26px] bg-muted md:aspect-[2/1]">
-          <Image
-            src={image.url}
-            alt={image.alt ?? `Instalasi sistem ${name}`}
-            fill
-            priority
-            sizes="(min-width: 1280px) 1152px, 100vw"
-            className="object-cover"
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <WhatsAppCTA
+            context="solution"
+            name={name}
+            message={waMessage ?? undefined}
+            label={meeting ? "Diskusikan ruang rapat" : "Minta Penawaran"}
+            emphasis="orbit"
+            size="lg"
           />
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
-            {callouts.map((a, i) => {
-              const anchor = ANCHORS[i]!;
+          {split ? (
+            <a href={meeting ? "#proyek-triputra" : "#proyek-acta"} className="inline-flex min-h-11 items-center px-2 text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-current">
+              {meeting ? "Lihat proyek Triputra" : "Lihat penerapan sistem"}
+            </a>
+          ) : hasProducts ? (
+            <a href="#produk-terkait" className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}>
+              Lihat Produk Terkait
+            </a>
+          ) : null}
+        </div>
+      </div>
+      {hasImage ? (
+        <figure className={cn("min-w-0", !split && "mt-10")}>
+          <div className={cn(
+            styles.frame, "relative overflow-hidden bg-muted",
+            split ? "rounded-lg" : "rounded-[26px]",
+            concept || split ? "aspect-video" : "aspect-[16/11] md:aspect-[2/1]",
+          )}>
+            <SolutionImage
+              solution={image}
+              fallbackAlt={image.hero_image_alt ?? name}
+              priority
+              sizes={split ? "(min-width: 1024px) 54vw, 100vw" : "(min-width: 1400px) 1352px, 100vw"}
+              className={concept ? "object-contain" : "object-cover"}
+            />
+            {annotations.map(({ label, pin }, index) => {
+              if (!pin) return null;
+              const [x, y] = pin.target;
+              const [cx, cy] = pin.caption;
               return (
-                <motion.div
-                  key={a.label}
-                  className={cn("absolute flex items-center gap-2", anchor.pos, anchor.reverse && "flex-row-reverse")}
-                  initial={reduce ? false : { opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.3 + i * 0.18, ease: EASE }}
-                >
-                  <span className="mono-spec rounded-md bg-background/80 px-2 py-1 text-foreground ring-1 ring-border backdrop-blur-md">
-                    {a.label}
-                  </span>
-                  <motion.span
-                    className={cn("relative block h-px w-11 bg-primary", anchor.reverse ? "origin-right" : "origin-left")}
-                    initial={reduce ? false : { scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.45, delay: 0.45 + i * 0.18, ease: EASE }}
-                  >
-                    <span
-                      className={cn(
-                        "absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-primary",
-                        anchor.reverse ? "left-0 -translate-x-1/2" : "right-0 translate-x-1/2",
-                      )}
-                    />
-                  </motion.span>
-                </motion.div>
+                <div key={label} className={styles.callout} style={{ animationDelay: `${index * 100}ms` }}>
+                  <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className={styles.leader}>
+                    <line x1={cx} y1={cy} x2={x} y2={y} vectorEffect="non-scaling-stroke" />
+                  </svg>
+                  <span aria-hidden="true" className={styles.pin} style={{ left: `${x}%`, top: `${y}%` }} />
+                  <span className={styles.label} style={{ left: `${cx}%`, top: `${cy}%` }}>{label}</span>
+                </div>
               );
             })}
           </div>
+          {notes.length > 0 && (
+            <figcaption className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+              {notes.map(({ label }) => <span key={label}>{label}</span>)}
+            </figcaption>
+          )}
         </figure>
       ) : null}
     </section>

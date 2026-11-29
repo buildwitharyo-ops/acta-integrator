@@ -1,6 +1,6 @@
 import { FocusRail, type FocusRailItem } from "@/components/ui/focus-rail";
 
-type PainPoint = { title?: string; body?: string; image_url?: string };
+type PainPoint = { title?: string; body?: string; image_url?: string; photo?: { src: string; srcSet: string; alt: string } };
 
 // Dark showcase fallback so a pain point saved without an image never renders a broken <img>.
 const FALLBACK_IMG =
@@ -25,18 +25,20 @@ export function PainPoints({
       title: p.title!,
       description: p.body,
       // Only trust an http(s) URL; anything else (blank or garbage) degrades to the gradient.
-      imageSrc: url && /^https?:\/\//i.test(url) ? url : FALLBACK_IMG,
+      imageSrc: p.photo?.src ?? (url && /^https?:\/\//i.test(url) ? url : FALLBACK_IMG),
+      imageSrcSet: p.photo?.srcSet,
+      imageAlt: p.photo?.alt,
       meta: `PROBLEM ${String(i + 1).padStart(2, "0")}`,
     };
   });
 
   return (
-    <section className="bg-neutral-950 text-white">
+    <section id="problem-that-we-solve" className="scroll-mt-20 bg-neutral-950 text-white">
       <div className="container pb-6 pt-16 md:pt-24">
         <p className="mono-label text-[#E4A548]">{eyebrow}</p>
         <h2 className="display-lg mt-3 max-w-[24ch] text-white">{heading}</h2>
       </div>
-      <FocusRail items={railItems} ariaLabel={heading} className="pb-16" />
+      <FocusRail items={railItems} ariaLabel={heading} className="pb-16 max-md:h-auto" />
     </section>
   );
 }

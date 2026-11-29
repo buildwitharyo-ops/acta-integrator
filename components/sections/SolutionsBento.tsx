@@ -1,15 +1,13 @@
 "use client";
 
-import Image from "next/image";
+import { SolutionImage } from "@/components/solutions/SolutionImage";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useHomeReducedMotion } from "./useHomeReducedMotion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
-import { mediaUrl } from "@/lib/media";
 import { cn } from "@/lib/utils";
 import { homepageEquipmentCopy } from "./homepage-equipment-copy";
-import { homepageConceptImageSrc, homepageSolutionConcept } from "@/lib/homepage-solution-imagery";
 
 type Solution = {
   slug: string | null;
@@ -77,10 +75,6 @@ function SolutionCard({
   compact?: boolean;
   reduce: boolean | null;
 }) {
-  const concept = homepageSolutionConcept(solution);
-  const image = concept
-    ? homepageConceptImageSrc(concept.asset, 800)
-    : mediaUrl({ storage_path: solution.hero_image_path, external_url: solution.hero_image_url_ext });
   const annotation = CORE_ANNOTATIONS[solution.slug ?? ""];
   const description = homepageEquipmentCopy(solution.value_prop);
   const name = solution.name ?? "AV solution";
@@ -98,18 +92,14 @@ function SolutionCard({
         featured && "min-h-[17.5rem] sm:col-span-2 lg:col-span-1 lg:row-span-2",
       )}
     >
-      {image && (
-        <div className={cn("absolute inset-0", featured && "lg:bottom-auto lg:h-[64%]")}>
-          <Image
-            src={image}
-            alt={concept?.alt ?? homepageEquipmentCopy(solution.hero_image_alt, name)}
-            loader={concept ? ({ width }) => homepageConceptImageSrc(concept.asset, width) : undefined}
-            fill
-            sizes={featured ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1024px) 32vw, (min-width: 640px) 50vw, 100vw"}
-            className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025] motion-safe:group-focus-within:scale-[1.025]"
-          />
-        </div>
-      )}
+      <div className={cn("absolute inset-0", featured && "lg:bottom-auto lg:h-[64%]")}>
+        <SolutionImage
+          solution={solution}
+          fallbackAlt={homepageEquipmentCopy(solution.hero_image_alt, name)}
+          sizes={featured ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1024px) 32vw, (min-width: 640px) 50vw, 100vw"}
+          className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025] motion-safe:group-focus-within:scale-[1.025]"
+        />
+      </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[112%] bg-gradient-to-t from-black/95 via-black/65 to-transparent motion-safe:transition-[height] motion-safe:duration-300 group-hover:h-full group-focus-within:h-full" />
       <Link
         href={`/solutions/${solution.slug}`}

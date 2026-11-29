@@ -102,8 +102,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<Pa
   return (
     <>
       <JsonLd data={jsonLd} />
-      <section className="container pb-28 pt-section lg:pb-section">
+      <section className="container pb-28 pt-3 lg:pb-16">
         <Breadcrumb
+          className="max-md:[&_li:last-child]:min-w-0 max-md:[&_li:last-child_span]:truncate"
           items={[
             { name: "Home", href: "/" },
             { name: "Katalog", href: "/products" },
@@ -114,26 +115,38 @@ export default async function ProductDetailPage({ params }: { params: Promise<Pa
           ]}
         />
 
-        <header className="mt-6 max-w-3xl">
-          {product.brand_name ? <p className="mono-label text-accent-text">{product.brand_name}</p> : null}
-          <h1 className="display-lg mt-2 text-balance">{product.name}</h1>
-          {product.suitable_for ? (
-            <p className="body-lg mt-4 max-w-[56ch] text-muted-foreground">{product.suitable_for}</p>
-          ) : null}
-          {platforms.length > 0 ? (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {platforms.map((p) => (
-                <span key={p} className="mono-label rounded-pill border border-border px-2.5 py-1 text-foreground">
-                  {p}
-                </span>
-              ))}
+        <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_19rem]">
+          <div className="min-w-0 space-y-10 lg:space-y-12">
+            <div className="grid items-start gap-5 md:grid-cols-[minmax(0,42%)_minmax(0,1fr)] md:gap-7 xl:gap-9">
+              <ProductGallery key={slug} images={galleryImages} productName={product.name ?? "Produk"} />
+              <header className="min-w-0">
+                {product.brand_name ? <p className="mono-label text-accent-text">{product.brand_name}</p> : null}
+                <h1 className="display-md mt-2 break-words text-balance">{product.name}</h1>
+                {product.suitable_for ? (
+                  <p className="body-md mt-3 text-muted-foreground">{product.suitable_for}</p>
+                ) : null}
+                {platforms.length > 0 ? (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {platforms.map((p) => (
+                      <span key={p} className="mono-label rounded-pill border border-border px-2.5 py-1 text-foreground">
+                        {p}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+                {product.short_spec && product.short_spec !== product.suitable_for ? (
+                  <div className="mt-5 border-t border-border pt-4">
+                    <p className="mono-label text-muted-foreground">Spesifikasi singkat</p>
+                    <p className="body-md mt-2">{product.short_spec}</p>
+                  </div>
+                ) : null}
+                {product.specs?.length ? (
+                  <a href="#spesifikasi" className="body-sm mt-3 inline-flex min-h-11 items-center font-medium text-accent-text underline underline-offset-4">
+                    Lihat spesifikasi lengkap
+                  </a>
+                ) : null}
+              </header>
             </div>
-          ) : null}
-        </header>
-
-        <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-          <div className="min-w-0 space-y-14">
-            <ProductGallery images={galleryImages} productName={product.name ?? "Produk"} />
             <SpecTable specs={product.specs ?? []} brandName={product.brand_name} sourceUrl={product.spec_source_url} />
             <ImplementationExamples projects={implementation} />
 

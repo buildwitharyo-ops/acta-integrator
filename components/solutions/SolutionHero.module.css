@@ -1,0 +1,53 @@
+.frame {
+  container-type: inline-size;
+}
+
+.callout,
+.leader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.leader {
+  stroke: #ffce78;
+  stroke-width: 1.5px;
+  filter: drop-shadow(0 0 1px #332310);
+}
+
+.pin,
+.label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.pin {
+  width: 7px;
+  height: 7px;
+  border: 1px solid #49331b;
+  border-radius: 50%;
+  background: #ffce78;
+}
+
+.label {
+  width: max-content;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 5px;
+  padding: 0.28em 0.6em;
+  background: rgb(21 23 25 / 94%);
+  color: #fff;
+  font: 500 clamp(11px, 1.95cqi, 12px)/1.35 var(--font-mono), monospace;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .callout {
+    animation: reveal 400ms ease-out backwards;
+  }
+}
+
+@keyframes reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

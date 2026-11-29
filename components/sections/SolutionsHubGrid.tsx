@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import { SolutionImage } from "@/components/solutions/SolutionImage";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import { mediaUrl } from "@/lib/media";
 import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -85,14 +84,9 @@ function SolutionCard({
   annotation?: string;
   reduce: boolean | null;
 }) {
-  const img = mediaUrl({
-    storage_path: solution.hero_image_path,
-    external_url: solution.hero_image_url_ext,
-  });
-
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 24 }}
+      initial={reduce ? false : { opacity: 0.8, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay: index * 0.075, ease: EASE }}
@@ -102,15 +96,12 @@ function SolutionCard({
         className,
       )}
     >
-      {img ? (
-        <Image
-          src={img}
-          alt={solution.hero_image_alt ?? solution.name ?? "Solusi ACTA"}
-          fill
-          sizes={sizes}
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-      ) : null}
+      <SolutionImage
+        solution={solution}
+        fallbackAlt={solution.hero_image_alt ?? solution.name ?? "Solusi ACTA"}
+        sizes={sizes}
+        className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
+      />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[130%] bg-gradient-to-t from-background via-background/45 to-transparent transition-[height] duration-500 group-hover:h-full" />
 
       {!compact && annotation ? (

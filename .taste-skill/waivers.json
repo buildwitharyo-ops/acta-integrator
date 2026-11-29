@@ -1,0 +1,27 @@
+[
+  {
+    "check": "assets",
+    "target": "(the page)",
+    "reason": "Unchanged Vercel Analytics SDK requests /_vercel/insights/script.js, available on Vercel hosting but absent on local next start. No stub is served to conceal this expected local dependency."
+  },
+  {
+    "check": "effect-kind",
+    "target": "main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(1",
+    "reason": "The user explicitly requests preserving the attractive technical motion from main. This is the existing AV particle network, unchanged; user direction takes precedence over the service-kind effect restriction."
+  },
+  {
+    "check": "phone-number",
+    "target": "div.grid.gap-8 > div:nth-of-type(4) > ul.space-y-2 > li:nth-of-type(1)",
+    "reason": "This is ACTA\u2019s supplied and CMS-verified business WhatsApp number, not a fictional contact. The adaptation and the real operating-site brief require retaining actual contacts."
+  },
+  {
+    "check": "copy-slop-word",
+    "target": "copy \"effortless\" in \"We design, integrate, and support AV environments tha",
+    "reason": "This exact phrase is existing ACTA CMS hero copy; the main hero composition and CMS content were preserved for this iteration. New section copy does not introduce this word."
+  },
+  {
+    "check": "no-visual",
+    "target": "section#home-consultation",
+    "reason": "This is an actual interactive project-brief interface, an allowed enquiry/booking task. Adding decorative photography to meet a feature-section image quota would displace the functional fields and summary."
+  }
+]

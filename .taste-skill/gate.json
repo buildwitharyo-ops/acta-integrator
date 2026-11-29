@@ -1,0 +1,1638 @@
+{
+ "start": "2026-11-19T11:29:38.821Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-19T11:48:16.814Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 77,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-19T12:07:07.263Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 54,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-19T12:13:13.187Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 35,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://127.0.0.1:3000/",
+  "root": null,
+  "kind": "service",
+  "category": "Integrasi sistem audio visual komersial",
+  "primary": "Diskusikan kebutuhan",
+  "rounds": 3,
+  "start": "2026-11-19T11:29:38.821Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "9c8ef02adc12bfaa:c3445cfb",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "9c8ef02adc12bfaa",
+ "page": "http://127.0.0.1:3000/",
+ "found": {
+  "fails": [
+   {
+    "check": "assets",
+    "where": "(the page)",
+    "msg": "the script _vercel/insights/script.js did not load (404)",
+    "fix": "fix the path, or remove the reference",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "assets"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#home-approach \"Dari kebutuhan ruang ke sistem siap paka\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#home-approach \"Dari kebutuhan ruang ke sistem siap paka\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#home-consultation \"Ruang Anda. Kita rencanakan sistemnya.\"",
+    "msg": "pictures, effects and mocks cover 4% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#home-consultation \"Ruang Anda. Kita rencanakan sistemnya.\""
+    ]
+   },
+   {
+    "check": "copy-fact",
+    "where": "main.min-h-screen > section.relative.flex > div.container.relative > h1.display-xl.mt-5 \"Audio Visual Technology, Without Frictio\"",
+    "msg": "the first screen holds no number, price, date, place, platform or genre",
+    "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-fact"
+    ],
+    "wheres": [
+     "main.min-h-screen > section.relative.flex > div.container.relative > h1.display-xl.mt-5 \"Audio Visual Technology, Without Frictio\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.container > div.home_projectGrid__q2TTI > article.home_project__h7xOo:nth-of-type(1) > h3 \"Perusahaan Agribisnis, Jakarta\"",
+    "msg": "\"Perusahaan Agribisnis, Jakarta\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Gereja di Karawaci\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.container > div.home_projectGrid__q2TTI > article.home_project__h7xOo:nth-of-type(1) > h3 \"Perusahaan Agribisnis, Jakarta\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.home_solutionExplorer__fl_s5 > div.home_solutionMenu__ye5cV > button.home_solutionOption__UreWk:nth-of-type(2) > span.home_optionNumber__d1FVC \"02\"",
+    "msg": "left edge at 60px, 16px off the page margin at 44px (28 elements, like button.home_solutionOption__UreWk:nth-of-type(1)); 6 more in this section off the grid too (span.home_optionNumber__d1FVC at 60px, span.home_optionNumber__d1FVC at 60px, span.home_optionNumber__d1FVC at 60px, span.home_optionNumber__d1FVC at 60px, ...)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.home_solutionExplorer__fl_s5 > div.home_solutionMenu__ye5cV > button.home_solutionOption__UreWk:nth-of-type(2) > span.home_optionNumber__d1FVC \"02\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.grid.gap-8 > div:nth-of-type(4) > ul.space-y-2 > li.mono-spec.pt-1 \"Jakarta, Indonesia\"",
+    "msg": "a caption, label or muted line in #72767d on #14161a reads 3.96:1 (needs 4.5:1); 2 like it, like \"Instalasi Audio Visual\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.grid.gap-8 > div:nth-of-type(4) > ul.space-y-2 > li.mono-spec.pt-1 \"Jakarta, Indonesia\""
+    ]
+   },
+   {
+    "check": "effect-kind",
+    "where": "main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(1) > canvas",
+    "msg": "a service page (--type) draws particles: 7920 canvas 2D shapes a second: effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)",
+    "fix": "take the effect off: a place, shop or service page leads with its photographs, flat colour and type, no effect and no pattern or glow ground (effects fit tech, gaming and software pages, and a product with a technical subject)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "effect-kind"
+    ],
+    "wheres": [
+     "main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(1) > canvas"
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div.grid.gap-8 > div:nth-of-type(4) > ul.space-y-2 > li:nth-of-type(1) \"+62 815 6390 5555\"",
+    "msg": "a phone number in international format: \"+62 815 6390 5555\"; a visitor can dial it and reach a stranger (and 5 more like it: header.sticky.top-0 > div.container.flex > div.hidden.items-center > a.group.relative, section.relative.flex > div.container.relative > div.mt-9.flex > a.group.relative, section#home-consultation > div.container.home_consultationLayout__TCrwK > div.home_briefPanel__oXWf2 > a.home_briefSubmit__w8u70, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.grid.gap-8 > div:nth-of-type(4) > ul.space-y-2 > li:nth-of-type(1) \"+62 815 6390 5555\""
+    ]
+   },
+   {
+    "check": "section-tile",
+    "where": "section#home-approach \"Dari kebutuhan ruang ke sistem siap paka\"",
+    "msg": "the section is 942px tall (1.05 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 2985px) shows none of it and 777px of the next section, its heading \"Kebutuhan berbeda. Sistem dira\" on screen",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-tile"
+    ],
+    "wheres": [
+     "section#home-approach \"Dari kebutuhan ruang ke sistem siap paka\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer.dark.bg-background \"OUTPUT — TANGERANG, IDSmarter Systems. R\"",
+    "msg": "the section is 563px tall (0.6 screens), 337px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer.dark.bg-background \"OUTPUT — TANGERANG, IDSmarter Systems. R\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#home-solutions \"01 / Solusi ruangSistem AV untuk cara ru\"",
+    "msg": "the section is 1184px tall (1.3 screens), 284px over one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#home-solutions \"01 / Solusi ruangSistem AV untuk cara ru\"",
+     "#home-solutions section.home_section__BX8vy \"01 / Solusi ruangSistem AV untuk\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#home-resources \"04 / Perangkat & perencanaanKeputusan AV\"",
+    "msg": "the section is 1024px tall (1.1 screens), 124px over one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"03 / Pengalaman ACTAKebu\", \"02 / Cara kerja ACTADari\", \"05 / Mulai proyek AndaRu\") (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#home-resources \"04 / Perangkat & perencanaanKeputusan AV\"",
+     "#home-resources section.resources_section__y_3jR \"04 / Perangkat & perencanaanKepu\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#home-consultation \"05 / Mulai proyek AndaRuang Anda.Kita re\"",
+    "msg": "the section starts at 4859px, 359px below the screen grid (5 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#home-consultation \"05 / Mulai proyek AndaRuang Anda.Kita re\"",
+     "#home-consultation section.home_section__BX8vy.home_consultation__jiH9K \"05 / Mulai proyek AndaRuang Anda\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#home-experience \"03 / Pengalaman ACTAKebutuhan berbeda.Si\"",
+    "msg": "the section starts at 3027px, 327px below the screen grid (3 x 900px): sections start on whole screens (and 3 more like it: \"02 / Cara kerja ACTADari\", \"04 / Perangkat & perenca\", \"COMMERCIAL AV / MULTIMED\") (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#home-experience \"03 / Pengalaman ACTAKebutuhan berbeda.Si\"",
+     "#home-experience section.home_section__BX8vy.home_experience__GzgkU \"03 / Pengalaman ACTAKebutuhan be\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#home-resources \"04 / Perangkat & perencanaanKeputusan AV\"",
+    "msg": "the screen at scroll 4500px (stride 5) shows 286px of section 5 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section",
+     "neighbour"
+    ],
+    "wheres": [
+     "section#home-resources \"04 / Perangkat & perencanaanKeputusan AV\"",
+     "#home-resources section.resources_section__y_3jR \"04 / Perangkat & perencanaanKepu\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#home-consultation \"05 / Mulai proyek AndaRuang Anda.Kita re\"",
+    "msg": "the screen at scroll 5400px (stride 6) shows 265px of section 6 and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section",
+     "neighbour"
+    ],
+    "wheres": [
+     "section#home-consultation \"05 / Mulai proyek AndaRuang Anda.Kita re\"",
+     "#home-consultation section.home_section__BX8vy.home_consultation__jiH9K \"05 / Mulai proyek AndaRuang Anda\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main.min-h-screen > section.relative.flex \"COMMERCIAL AV / MULTIMEDIA SYSTEMS INTEG\"",
+    "msg": "the content of section 1 runs 334px from the left and 334px from the right (read from its outermost blocks: no .wrap): the page's container starts at 44px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main.min-h-screen > section.relative.flex \"COMMERCIAL AV / MULTIMEDIA SYSTEMS INTEG\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header.sticky.top-0 \"SolutionsProductsLearnAboutContactKonsul\"",
+    "msg": "the nav's content runs 44px from the left and 44px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 6 more like it: \"01 / Solusi ruangSistem \", \"02 / Cara kerja ACTADari\", \"03 / Pengalaman ACTAKebu\") (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header.sticky.top-0 \"SolutionsProductsLearnAboutContactKonsul\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "footer.dark.bg-background \"OUTPUT — TANGERANG, IDSmarter Systems. R\"",
+    "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 10 more like it: \"COMMERCIAL AV / MULTIMED\", main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(1), main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(2)) (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "footer.dark.bg-background \"OUTPUT — TANGERANG, IDSmarter Systems. R\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(2)",
+    "msg": "a box runs 0-1440px, outside the container lines of section 1 at 334-1106px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(2)"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "footer.dark.bg-background > div.container.py-compact > div.mb-9.flex > span.mono-label.shrink-0 \"OUTPUT — TANGERANG, ID\"",
+    "msg": "1 text block starts on a left line at x 1201, 1157px from the container's left: text starts on the container's left, or on one split line (x 617, 732, 847) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "footer.dark.bg-background > div.container.py-compact > div.mb-9.flex > span.mono-label.shrink-0 \"OUTPUT — TANGERANG, ID\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#home-solution-panel > div.home_solutionBody__oqHAk > div:nth-of-type(1) > p.home_eyebrow__4Etmd \"Kantor & ruang kolaborasi\"",
+    "msg": "3 text blocks start on a left line at x 528, 484px from the container's left: text starts on the container's left, or on one split line (x 617, 732, 847) (also \"Smart Meeting Room\", \"Audio konferensi, kamera, displa\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#home-solution-panel > div.home_solutionBody__oqHAk > div:nth-of-type(1) > p.home_eyebrow__4Etmd \"Kantor & ruang kolaborasi\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#home-solution-panel \"Kantor & ruang kolaborasiSmart Meeting R\"",
+    "msg": "a box over half the container wide runs 503-1396px, not on the container's lines at 44-1396px (and 2 more like it: main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(2), footer.dark.bg-background > div.container.py-compact > div.mb-9.flex > div.relative.w-full) (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#home-solution-panel \"Kantor & ruang kolaborasiSmart Meeting R\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#home-solutions > div.container > div.home_sectionHeading__0MSor \"01 / Solusi ruangSistem AV untuk cara ru\"",
+    "msg": "the split does not run edge to edge on the container: its right column ends at 1166px, the container's right at 1396px (SR-8)",
+    "fix": "run the split from the container's left line to its right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#home-solutions > div.container > div.home_sectionHeading__0MSor \"01 / Solusi ruangSistem AV untuk cara ru\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#home-experience > div.container > div.home_sectionHeading__0MSor \"03 / Pengalaman ACTAKebutuhan berbeda.Si\"",
+    "msg": "the split does not run edge to edge on the container: its right column ends at 1166px, the container's right at 1396px (SR-8)",
+    "fix": "run the split from the container's left line to its right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#home-experience > div.container > div.home_sectionHeading__0MSor \"03 / Pengalaman ACTAKebutuhan berbeda.Si\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#home-resources > div.container > div.resources_heading__f4oAC \"04 / Perangkat & perencanaanKeputusan AV\"",
+    "msg": "the split does not run edge to edge on the container: its right column ends at 1166px, the container's right at 1396px (SR-8)",
+    "fix": "run the split from the container's left line to its right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#home-resources > div.container > div.resources_heading__f4oAC \"04 / Perangkat & perencanaanKeputusan AV\""
+    ]
+   },
+   {
+    "check": "card-visual",
+    "where": "div.approach_layout__21m9R > figure.approach_board__SR4ks > div.approach_schematic__yhMZl > div.approach_outputs__fy6dL \"01 Aktivitas & pengguna Cara ruang akan \"",
+    "msg": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+    "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-visual"
+    ],
+    "wheres": [
+     "div.approach_layout__21m9R > figure.approach_board__SR4ks > div.approach_schematic__yhMZl > div.approach_outputs__fy6dL \"01 Aktivitas & pengguna Cara ruang akan \""
+    ]
+   },
+   {
+    "check": "tap-size",
+    "where": "div:nth-of-type(2) > ul.space-y-2 > li:nth-of-type(5) > a.body-sm.inline-block \"Smart Classroom & Training Room\"",
+    "msg": "a 225x30px tap target: 0px from the next one (\"\"), so a thumb lands on the wrong one",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "tap-size"
+    ],
+    "wheres": [
+     "div:nth-of-type(2) > ul.space-y-2 > li:nth-of-type(5) > a.body-sm.inline-block \"Smart Classroom & Training Room\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#home-approach p \"Kami mulai dari aktivitas, pengg\"",
+    "msg": "starts at x 90; the lines are 44 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#home-approach p \"Kami mulai dari aktivitas, pengg\""
+    ]
+   },
+   {
+    "check": "edge-right",
+    "where": "footer.dark.bg-background div \"Smarter Systems. Real Impact.Int\"",
+    "msg": "ends at x 427.3; the right line is 1396",
+    "fix": "end it on the .wrap right line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-right"
+    ],
+    "wheres": [
+     "footer.dark.bg-background div \"Smarter Systems. Real Impact.Int\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "footer.dark.bg-background div \"SolutionsSmart Meeting RoomAudit\"",
+    "msg": "starts at x 467.3; the lines are 44 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "footer.dark.bg-background div \"SolutionsSmart Meeting RoomAudit\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "footer.dark.bg-background div \"Company & ResourcesAboutContactK\"",
+    "msg": "starts at x 781.1; the lines are 44 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "footer.dark.bg-background div \"Company & ResourcesAboutContactK\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "footer.dark.bg-background div \"Kontak+62 815 6390 5555acta.arc@\"",
+    "msg": "starts at x 1094.8; the lines are 44 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "footer.dark.bg-background div \"Kontak+62 815 6390 5555acta.arc@\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.relative.flex section.relative.flex \"COMMERCIAL AV / MULTIMEDIA SYSTE\"",
+    "msg": "828px tall; one screen under the nav is 900px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.relative.flex section.relative.flex \"COMMERCIAL AV / MULTIMEDIA SYSTE\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#home-approach section.approach_section__TQVl1 \"02 / Cara kerja ACTADari kebutuh\"",
+    "msg": "942px, 1.05 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#home-approach section.approach_section__TQVl1 \"02 / Cara kerja ACTADari kebutuh\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section.relative.flex section.relative.flex \"COMMERCIAL AV / MULTIMEDIA SYSTE\"",
+    "msg": "starts at y 73, not under the nav",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section.relative.flex section.relative.flex \"COMMERCIAL AV / MULTIMEDIA SYSTE\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#home-solutions section.home_section__BX8vy \"01 / Solusi ruangSistem AV untuk\"",
+    "msg": "framed, 84px of #home-approach section.approach_section__TQVl1 \"02 / Cara kerja ACTADari kebutuh\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#home-solutions section.home_section__BX8vy \"01 / Solusi ruangSistem AV untuk\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#home-approach section.approach_section__TQVl1 \"02 / Cara kerja ACTADari kebutuh\"",
+    "msg": "framed, 97px of #home-experience section.home_section__BX8vy.home_experience__GzgkU \"03 / Pengalaman ACTAKebutuhan be\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#home-approach section.approach_section__TQVl1 \"02 / Cara kerja ACTADari kebutuh\""
+    ]
+   },
+   {
+    "check": "copy-slop-word",
+    "msg": "old slop words (effortless)",
+    "fix": "replace each word with the fact it stands in for: the step count, the figure, the material, the place (a word in the client's own name is not counted when the logo, the title before its \":\" or og:site_name writes the name) (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy \"effortless\" in \"We design, integrate, and support AV environments tha...\"",
+    "ids": [
+     "copy-slop-word"
+    ],
+    "wheres": [
+     "copy \"effortless\" in \"We design, integrate, and support AV environments tha...\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "h2#home-experience-title \"Kebutuhan berbeda. Sistem dirancang sesu\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "same-action",
+    "where": "section#home-experience > div.container > div.home_experienceFoot__o0hnm > a.home_textLink__8fHyC \"Diskusikan kebutuhan ↗\"",
+    "msg": "\"Diskusikan kebutuhan ↗\" is a button in one place and a text link in another: one action in two looks",
+    "fix": "show one action one way: the same button wherever it repeats, or a text link everywhere",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.sticky.top-0 > div.container.flex > div.hidden.items-center > a.group.relative \"Konsultasi\"",
+    "msg": "\"Konsultasi\" does not start with a verb (book, buy, try, start, get, see...) (and 2 more like it: \"Konsultasi Gratis\", \"Diskusikan kebutuhan ↗\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "header.sticky.top-0 > div.container.flex > div.hidden.items-center > a.group.relative \"Konsultasi\"",
+    "msg": "2 labels for one target /6281563905555?text=Halo%20ACTA%2C%20saya%20ingin%20berkonsultasi%20soal%20kebutuhan%20sistem%20AV%20kami.: \"Konsultasi\", \"Konsultasi Gratis\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Diskusikan kebutuhan\" does not read word for word the same in the nav or hero",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "h2#home-consultation-title \"Ruang Anda. Kita rencanakan sistemnya.\"",
+    "msg": "h2 headings in 3 sizes, 48px (\"Dari kebutuhan ruang ke \") to 60px (x1.25)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stagger",
+    "where": "div#home-solution-panel > div.home_solutionBody__oqHAk > div.home_solutionScope__xb0SM \"Audio konferensi Kamera & display Kontro\"",
+    "msg": "3 rows start at 2 different left offsets (+0, +0, +22px)",
+    "fix": "start every row of the list on one left edge",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main.min-h-screen > section.relative.flex / section#home-solutions",
+    "msg": "98px between these sections, -43% against the median 172px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "header.sticky.top-0",
+    "msg": "the nav changes form as the page scrolls: its fill changes from none to #14161a",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "progress-bar",
+    "where": "div.container > div.approach_layout__21m9R > figure.approach_board__SR4ks > div.approach_progress__7uFLv \"ACTA / PROJECT FLOW 01 — 04 Kebutuhan ru\"",
+    "msg": "a progress or meter bar on the page, like the one in \"ACTA / PROJECT FLOW 01 — 04 Ke\": the house rules have no drag or progress bars",
+    "fix": "show the figure in words or as a number (\"2 of 5 done\"), not as a bar that fills",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "split-align",
+    "where": "section#home-resources > div.container > div.resources_grid__Us3YR \"Perangkat dalam satu rancangan sistem.\"",
+    "msg": "the splits sit two ways: 1 to the middle of the taller side (\"Perangkat dalam satu r\"); 1 to the top of the taller side (\"Ruang Anda. Kita renca\")",
+    "fix": "set every split one way: the text to the top of its visual, or every one centred on it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.resources_grid__Us3YR > div.resources_planner__69n_z > fieldset.resources_distancePicker__Du40y > legend \"Jarak kursi terjauh dari layar\"",
+    "msg": "a muted 13px line of 1 row sits 20px under the drawing (svg): it reads as a caption: \"Jarak kursi terjauh dari layar\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "focus-hidden",
+    "where": "div.resources_grid__Us3YR:nth-of-type(2) > div.resources_catalog__54hDG:nth-of-type(2) > div.resources_categories__GJUUw:nth-of-type(2) > a.resources_category__NbRfP:nth-of-type(1) \"Display Layar & panel interaktif\"",
+    "msg": "Tab stop 39, \"Display Layar & panel interaktif\" is partly under header.sticky.top-0: a keyboard user cannot see where they are",
+    "fix": "a focused control must stay in view: nothing fixed may cover it (the header is opaque and --nav tall; leave room under it)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.sticky.top-0 > div.container.flex > a.shrink-0 \"ACTA — Beranda\"",
+    "msg": "the first Tab stop is \"ACTA — Beranda\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks theme-color: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "header.sticky.top-0 > div.container.flex > a.shrink-0",
+    "msg": "a 40x36px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "header.sticky.top-0 > div.container.flex > div.flex.items-center > button.relative.inline-flex",
+    "msg": "a 40x40px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "header.sticky.top-0 > div.container.flex > div.flex.items-center > button.inline-flex.h-10:nth-of-type(2)",
+    "msg": "a 40x40px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.container.py-compact > div.grid.gap-8 > div:nth-of-type(1) > a.inline-block",
+    "msg": "a 44x40px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div:nth-of-type(2) > ul.space-y-2 > li:nth-of-type(1) > a.body-sm.inline-block \"Smart Meeting Room\"",
+    "msg": "a 139x30px tap target (and 12 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div:nth-of-type(4) > ul.space-y-2 > li:nth-of-type(1) > a.mono-spec.inline-block \"+62 815 6390 5555\"",
+    "msg": "a 137x26px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#home-solutions \"Sistem AV untuk cara ruang digunakan.\"",
+    "msg": "pictures, effects and mocks cover 15% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-em-dash",
+    "msg": "3 em dashes in the body (budget 2)",
+    "fix": "use a comma, a colon, parentheses or a full stop where each is natural (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 118,
+   "layout": 13
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "section#home-approach \"Dari kebutuhan ruang ke sistem siap paka\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#home-approach \"Dari kebutuhan ruang ke sistem siap paka\""
+   ]
+  },
+  {
+   "check": "copy-fact",
+   "where": "main.min-h-screen > section.relative.flex > div.container.relative > h1.display-xl.mt-5 \"Audio Visual Technology, Without Frictio\"",
+   "msg": "the first screen holds no number, price, date, place, platform or genre",
+   "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-fact"
+   ],
+   "wheres": [
+    "main.min-h-screen > section.relative.flex > div.container.relative > h1.display-xl.mt-5 \"Audio Visual Technology, Without Frictio\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "div.container > div.home_projectGrid__q2TTI > article.home_project__h7xOo:nth-of-type(1) > h3 \"Perusahaan Agribisnis, Jakarta\"",
+   "msg": "\"Perusahaan Agribisnis, Jakarta\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Gereja di Karawaci\")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.container > div.home_projectGrid__q2TTI > article.home_project__h7xOo:nth-of-type(1) > h3 \"Perusahaan Agribisnis, Jakarta\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.home_solutionExplorer__fl_s5 > div.home_solutionMenu__ye5cV > button.home_solutionOption__UreWk:nth-of-type(2) > span.home_optionNumber__d1FVC \"02\"",
+   "msg": "left edge at 60px, 16px off the page margin at 44px (28 elements, like button.home_solutionOption__UreWk:nth-of-type(1)); 6 more in this section off the grid too (span.home_optionNumber__d1FVC at 60px, span.home_optionNumber__d1FVC at 60px, span.home_optionNumber__d1FVC at 60px, span.home_optionNumber__d1FVC at 60px, ...)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.home_solutionExplorer__fl_s5 > div.home_solutionMenu__ye5cV > button.home_solutionOption__UreWk:nth-of-type(2) > span.home_optionNumber__d1FVC \"02\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "div.grid.gap-8 > div:nth-of-type(4) > ul.space-y-2 > li.mono-spec.pt-1 \"Jakarta, Indonesia\"",
+   "msg": "a caption, label or muted line in #72767d on #14161a reads 3.96:1 (needs 4.5:1); 2 like it, like \"Instalasi Audio Visual\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.grid.gap-8 > div:nth-of-type(4) > ul.space-y-2 > li.mono-spec.pt-1 \"Jakarta, Indonesia\""
+   ]
+  },
+  {
+   "check": "section-tile",
+   "where": "section#home-approach \"Dari kebutuhan ruang ke sistem siap paka\"",
+   "msg": "the section is 942px tall (1.05 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 2985px) shows none of it and 777px of the next section, its heading \"Kebutuhan berbeda. Sistem dira\" on screen",
+   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-tile"
+   ],
+   "wheres": [
+    "section#home-approach \"Dari kebutuhan ruang ke sistem siap paka\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "footer.dark.bg-background \"OUTPUT — TANGERANG, IDSmarter Systems. R\"",
+   "msg": "the section is 563px tall (0.6 screens), 337px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer.dark.bg-background \"OUTPUT — TANGERANG, IDSmarter Systems. R\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#home-solutions \"01 / Solusi ruangSistem AV untuk cara ru\"",
+   "msg": "the section is 1184px tall (1.3 screens), 284px over one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#home-solutions \"01 / Solusi ruangSistem AV untuk cara ru\"",
+    "#home-solutions section.home_section__BX8vy \"01 / Solusi ruangSistem AV untuk\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#home-resources \"04 / Perangkat & perencanaanKeputusan AV\"",
+   "msg": "the section is 1024px tall (1.1 screens), 124px over one screen (900px): every section after the hero is one screen or two, 2px either way (and 3 more like it: \"03 / Pengalaman ACTAKebu\", \"02 / Cara kerja ACTADari\", \"05 / Mulai proyek AndaRu\") (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#home-resources \"04 / Perangkat & perencanaanKeputusan AV\"",
+    "#home-resources section.resources_section__y_3jR \"04 / Perangkat & perencanaanKepu\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#home-consultation \"05 / Mulai proyek AndaRuang Anda.Kita re\"",
+   "msg": "the section starts at 4859px, 359px below the screen grid (5 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#home-consultation \"05 / Mulai proyek AndaRuang Anda.Kita re\"",
+    "#home-consultation section.home_section__BX8vy.home_consultation__jiH9K \"05 / Mulai proyek AndaRuang Anda\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#home-experience \"03 / Pengalaman ACTAKebutuhan berbeda.Si\"",
+   "msg": "the section starts at 3027px, 327px below the screen grid (3 x 900px): sections start on whole screens (and 3 more like it: \"02 / Cara kerja ACTADari\", \"04 / Perangkat & perenca\", \"COMMERCIAL AV / MULTIMED\") (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#home-experience \"03 / Pengalaman ACTAKebutuhan berbeda.Si\"",
+    "#home-experience section.home_section__BX8vy.home_experience__GzgkU \"03 / Pengalaman ACTAKebutuhan be\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#home-resources \"04 / Perangkat & perencanaanKeputusan AV\"",
+   "msg": "the screen at scroll 4500px (stride 5) shows 286px of section 5 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section",
+    "neighbour"
+   ],
+   "wheres": [
+    "section#home-resources \"04 / Perangkat & perencanaanKeputusan AV\"",
+    "#home-resources section.resources_section__y_3jR \"04 / Perangkat & perencanaanKepu\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#home-consultation \"05 / Mulai proyek AndaRuang Anda.Kita re\"",
+   "msg": "the screen at scroll 5400px (stride 6) shows 265px of section 6 and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section",
+    "neighbour"
+   ],
+   "wheres": [
+    "section#home-consultation \"05 / Mulai proyek AndaRuang Anda.Kita re\"",
+    "#home-consultation section.home_section__BX8vy.home_consultation__jiH9K \"05 / Mulai proyek AndaRuang Anda\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main.min-h-screen > section.relative.flex \"COMMERCIAL AV / MULTIMEDIA SYSTEMS INTEG\"",
+   "msg": "the content of section 1 runs 334px from the left and 334px from the right (read from its outermost blocks: no .wrap): the page's container starts at 44px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main.min-h-screen > section.relative.flex \"COMMERCIAL AV / MULTIMEDIA SYSTEMS INTEG\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header.sticky.top-0 \"SolutionsProductsLearnAboutContactKonsul\"",
+   "msg": "the nav's content runs 44px from the left and 44px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 6 more like it: \"01 / Solusi ruangSistem \", \"02 / Cara kerja ACTADari\", \"03 / Pengalaman ACTAKebu\") (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header.sticky.top-0 \"SolutionsProductsLearnAboutContactKonsul\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "footer.dark.bg-background \"OUTPUT — TANGERANG, IDSmarter Systems. R\"",
+   "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 10 more like it: \"COMMERCIAL AV / MULTIMED\", main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(1), main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(2)) (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "footer.dark.bg-background \"OUTPUT — TANGERANG, IDSmarter Systems. R\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(2)",
+   "msg": "a box runs 0-1440px, outside the container lines of section 1 at 334-1106px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(2)"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "footer.dark.bg-background > div.container.py-compact > div.mb-9.flex > span.mono-label.shrink-0 \"OUTPUT — TANGERANG, ID\"",
+   "msg": "1 text block starts on a left line at x 1201, 1157px from the container's left: text starts on the container's left, or on one split line (x 617, 732, 847) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "footer.dark.bg-background > div.container.py-compact > div.mb-9.flex > span.mono-label.shrink-0 \"OUTPUT — TANGERANG, ID\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#home-solution-panel > div.home_solutionBody__oqHAk > div:nth-of-type(1) > p.home_eyebrow__4Etmd \"Kantor & ruang kolaborasi\"",
+   "msg": "3 text blocks start on a left line at x 528, 484px from the container's left: text starts on the container's left, or on one split line (x 617, 732, 847) (also \"Smart Meeting Room\", \"Audio konferensi, kamera, displa\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#home-solution-panel > div.home_solutionBody__oqHAk > div:nth-of-type(1) > p.home_eyebrow__4Etmd \"Kantor & ruang kolaborasi\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#home-solution-panel \"Kantor & ruang kolaborasiSmart Meeting R\"",
+   "msg": "a box over half the container wide runs 503-1396px, not on the container's lines at 44-1396px (and 2 more like it: main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(2), footer.dark.bg-background > div.container.py-compact > div.mb-9.flex > div.relative.w-full) (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#home-solution-panel \"Kantor & ruang kolaborasiSmart Meeting R\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#home-solutions > div.container > div.home_sectionHeading__0MSor \"01 / Solusi ruangSistem AV untuk cara ru\"",
+   "msg": "the split does not run edge to edge on the container: its right column ends at 1166px, the container's right at 1396px (SR-8)",
+   "fix": "run the split from the container's left line to its right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#home-solutions > div.container > div.home_sectionHeading__0MSor \"01 / Solusi ruangSistem AV untuk cara ru\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#home-experience > div.container > div.home_sectionHeading__0MSor \"03 / Pengalaman ACTAKebutuhan berbeda.Si\"",
+   "msg": "the split does not run edge to edge on the container: its right column ends at 1166px, the container's right at 1396px (SR-8)",
+   "fix": "run the split from the container's left line to its right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#home-experience > div.container > div.home_sectionHeading__0MSor \"03 / Pengalaman ACTAKebutuhan berbeda.Si\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#home-resources > div.container > div.resources_heading__f4oAC \"04 / Perangkat & perencanaanKeputusan AV\"",
+   "msg": "the split does not run edge to edge on the container: its right column ends at 1166px, the container's right at 1396px (SR-8)",
+   "fix": "run the split from the container's left line to its right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#home-resources > div.container > div.resources_heading__f4oAC \"04 / Perangkat & perencanaanKeputusan AV\""
+   ]
+  },
+  {
+   "check": "card-visual",
+   "where": "div.approach_layout__21m9R > figure.approach_board__SR4ks > div.approach_schematic__yhMZl > div.approach_outputs__fy6dL \"01 Aktivitas & pengguna Cara ruang akan \"",
+   "msg": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+   "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-visual"
+   ],
+   "wheres": [
+    "div.approach_layout__21m9R > figure.approach_board__SR4ks > div.approach_schematic__yhMZl > div.approach_outputs__fy6dL \"01 Aktivitas & pengguna Cara ruang akan \""
+   ]
+  },
+  {
+   "check": "tap-size",
+   "where": "div:nth-of-type(2) > ul.space-y-2 > li:nth-of-type(5) > a.body-sm.inline-block \"Smart Classroom & Training Room\"",
+   "msg": "a 225x30px tap target: 0px from the next one (\"\"), so a thumb lands on the wrong one",
+   "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "tap-size"
+   ],
+   "wheres": [
+    "div:nth-of-type(2) > ul.space-y-2 > li:nth-of-type(5) > a.body-sm.inline-block \"Smart Classroom & Training Room\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#home-approach p \"Kami mulai dari aktivitas, pengg\"",
+   "msg": "starts at x 90; the lines are 44 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#home-approach p \"Kami mulai dari aktivitas, pengg\""
+   ]
+  },
+  {
+   "check": "edge-right",
+   "where": "footer.dark.bg-background div \"Smarter Systems. Real Impact.Int\"",
+   "msg": "ends at x 427.3; the right line is 1396",
+   "fix": "end it on the .wrap right line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-right"
+   ],
+   "wheres": [
+    "footer.dark.bg-background div \"Smarter Systems. Real Impact.Int\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "footer.dark.bg-background div \"SolutionsSmart Meeting RoomAudit\"",
+   "msg": "starts at x 467.3; the lines are 44 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "footer.dark.bg-background div \"SolutionsSmart Meeting RoomAudit\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "footer.dark.bg-background div \"Company & ResourcesAboutContactK\"",
+   "msg": "starts at x 781.1; the lines are 44 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "footer.dark.bg-background div \"Company & ResourcesAboutContactK\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "footer.dark.bg-background div \"Kontak+62 815 6390 5555acta.arc@\"",
+   "msg": "starts at x 1094.8; the lines are 44 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "footer.dark.bg-background div \"Kontak+62 815 6390 5555acta.arc@\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.relative.flex section.relative.flex \"COMMERCIAL AV / MULTIMEDIA SYSTE\"",
+   "msg": "828px tall; one screen under the nav is 900px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.relative.flex section.relative.flex \"COMMERCIAL AV / MULTIMEDIA SYSTE\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#home-approach section.approach_section__TQVl1 \"02 / Cara kerja ACTADari kebutuh\"",
+   "msg": "942px, 1.05 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#home-approach section.approach_section__TQVl1 \"02 / Cara kerja ACTADari kebutuh\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section.relative.flex section.relative.flex \"COMMERCIAL AV / MULTIMEDIA SYSTE\"",
+   "msg": "starts at y 73, not under the nav",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section.relative.flex section.relative.flex \"COMMERCIAL AV / MULTIMEDIA SYSTE\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#home-solutions section.home_section__BX8vy \"01 / Solusi ruangSistem AV untuk\"",
+   "msg": "framed, 84px of #home-approach section.approach_section__TQVl1 \"02 / Cara kerja ACTADari kebutuh\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#home-solutions section.home_section__BX8vy \"01 / Solusi ruangSistem AV untuk\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#home-approach section.approach_section__TQVl1 \"02 / Cara kerja ACTADari kebutuh\"",
+   "msg": "framed, 97px of #home-experience section.home_section__BX8vy.home_experience__GzgkU \"03 / Pengalaman ACTAKebutuhan be\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#home-approach section.approach_section__TQVl1 \"02 / Cara kerja ACTADari kebutuh\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "assets",
+   "where": "(the page)",
+   "msg": "the script _vercel/insights/script.js did not load (404)",
+   "fix": "fix the path, or remove the reference",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "assets"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "Unchanged Vercel Analytics SDK requests /_vercel/insights/script.js, available on Vercel hosting but absent on local next start. No stub is served to conceal this expected local dependency."
+  },
+  {
+   "check": "no-visual",
+   "where": "section#home-consultation \"Ruang Anda. Kita rencanakan sistemnya.\"",
+   "msg": "pictures, effects and mocks cover 4% of this section; a feature section needs a visual (about 25% or more)",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#home-consultation \"Ruang Anda. Kita rencanakan sistemnya.\""
+   ],
+   "reason": "This is an actual interactive project-brief interface, an allowed enquiry/booking task. Adding decorative photography to meet a feature-section image quota would displace the functional fields and summary."
+  },
+  {
+   "check": "effect-kind",
+   "where": "main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(1) > canvas",
+   "msg": "a service page (--type) draws particles: 7920 canvas 2D shapes a second: effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)",
+   "fix": "take the effect off: a place, shop or service page leads with its photographs, flat colour and type, no effect and no pattern or glow ground (effects fit tech, gaming and software pages, and a product with a technical subject)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "effect-kind"
+   ],
+   "wheres": [
+    "main.min-h-screen > section.relative.flex > div.pointer-events-none.absolute:nth-of-type(1) > canvas"
+   ],
+   "reason": "The user explicitly requests preserving the attractive technical motion from main. This is the existing AV particle network, unchanged; user direction takes precedence over the service-kind effect restriction."
+  },
+  {
+   "check": "phone-number",
+   "where": "div.grid.gap-8 > div:nth-of-type(4) > ul.space-y-2 > li:nth-of-type(1) \"+62 815 6390 5555\"",
+   "msg": "a phone number in international format: \"+62 815 6390 5555\"; a visitor can dial it and reach a stranger (and 5 more like it: header.sticky.top-0 > div.container.flex > div.hidden.items-center > a.group.relative, section.relative.flex > div.container.relative > div.mt-9.flex > a.group.relative, section#home-consultation > div.container.home_consultationLayout__TCrwK > div.home_briefPanel__oXWf2 > a.home_briefSubmit__w8u70, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.grid.gap-8 > div:nth-of-type(4) > ul.space-y-2 > li:nth-of-type(1) \"+62 815 6390 5555\""
+   ],
+   "reason": "This is ACTA’s supplied and CMS-verified business WhatsApp number, not a fictional contact. The adaptation and the real operating-site brief require retaining actual contacts."
+  },
+  {
+   "check": "copy-slop-word",
+   "msg": "old slop words (effortless)",
+   "fix": "replace each word with the fact it stands in for: the step count, the figure, the material, the place (a word in the client's own name is not counted when the logo, the title before its \":\" or og:site_name writes the name) (references/copy-tells.md)",
+   "widths": [],
+   "from": "copy",
+   "where": "copy \"effortless\" in \"We design, integrate, and support AV environments tha...\"",
+   "ids": [
+    "copy-slop-word"
+   ],
+   "wheres": [
+    "copy \"effortless\" in \"We design, integrate, and support AV environments tha...\""
+   ],
+   "reason": "This exact phrase is existing ACTA CMS hero copy; the main hero composition and CMS content were preserved for this iteration. New section copy does not introduce this word."
+  }
+ ],
+ "warnCount": 23,
+ "at": "2026-11-19T12:13:13.188Z",
+ "openTold": true
+}

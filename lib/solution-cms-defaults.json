@@ -1,0 +1,66 @@
+{
+  "auditorium-performance-hall": {
+    "pain": "573215ea2e9908cc",
+    "scope": "b7a0f84065acf6b0",
+    "cta": "Tell us about your auditorium — we plan its audio, video and control.",
+    "headline": "Audio, video and control for every event.",
+    "intro": "Sistem tata suara, mikrofon dan display untuk auditorium dan pertunjukan.",
+    "annotations": "02196c94ce975e00",
+    "seoDescription": "ACTA merancang, memasang, dan merawat sistem tata suara, mikrofon, display dan kontrol untuk auditorium dan gedung serbaguna."
+  },
+  "broadcast-podcast-studio": {
+    "pain": "269ec39161dc1dd0",
+    "scope": "3f3ba39a55ba71c8",
+    "cta": "Tell us about your studio — we design the signal chain, mic to stream.",
+    "headline": "Ready to record. Ready to go live.",
+    "intro": "Studio siap rekam dan siap live — signal chain broadcast-grade dari mic sampai stream.",
+    "annotations": "be3a327a387b95ae",
+    "seoDescription": "Studio siap rekam dan siap live — signal chain broadcast-grade dari mic sampai stream. Dirancang, dipasang, dan dirawat oleh satu integrator."
+  },
+  "divisible-room-multipurpose-hall": {
+    "pain": "243029cac919bbcb",
+    "system": "229573eef7b4dff5",
+    "scope": "bcfc0e2dfb3711ca",
+    "cta": "Tell us your ballroom layout — we design the zoning.",
+    "headline": "Three events at once. No one hears the room next door.",
+    "intro": "Sistem audio per zona yang memahami konfigurasi sekat ballroom Anda — digabung jadi satu sistem besar, dipisah jadi tiga sistem mandiri, dari panel yang sama.",
+    "annotations": "f107c07284395ea7",
+    "seoDescription": "Satu ballroom, banyak acara paralel. Sistem audio zona untuk hotel dan function hall yang mengikuti konfigurasi sekat — tanpa teknisi tambahan."
+  },
+  "house-of-worship": {
+    "pain": "b3aaea4aa10ed153",
+    "scope": "00d2fb3c630f2cbc",
+    "cta": "Tell us how you serve — we'll design AV that serves the congregation.",
+    "headline": "Clear in every pew. Simple for every volunteer.",
+    "intro": "Sistem audio visual yang melayani jemaat — jernih di setiap bangku, sederhana bagi tim pelayanan.",
+    "annotations": "540cc180fe5a1107",
+    "seoDescription": "Sistem audio visual yang melayani jemaat — jernih di setiap bangku, sederhana bagi tim pelayanan. Dirancang, dipasang, dan dirawat oleh ACTA."
+  },
+  "pa-commercial-sound-system": {
+    "pain": "e9f91107832c9223",
+    "scope": "7456f47a0b21b6d0",
+    "cta": "Tell us about your building — one backbone for music, paging, and emergency.",
+    "headline": "Music, paging, and emergency — on one backbone.",
+    "intro": "BGM, paging, dan emergency announcement satu backbone untuk seluruh gedung komersial.",
+    "annotations": "c3a1f5e217e68783",
+    "seoDescription": "BGM, paging, dan emergency announcement dalam satu backbone untuk seluruh gedung komersial. Dirancang, dipasang, dan dirawat oleh satu integrator."
+  },
+  "smart-classroom-training-room": {
+    "pain": "97cb1f35a785d2c9",
+    "scope": "d80d6351b49691b2",
+    "cta": "Tell us about your learning space — we'll design the system.",
+    "headline": "Learning that reaches every seat.",
+    "intro": "Ruang belajar interaktif yang membuat materi sampai ke setiap kursi — onsite maupun remote.",
+    "annotations": "78386abf7eab3958",
+    "seoDescription": "Ruang belajar interaktif yang membuat materi sampai ke setiap kursi — onsite maupun remote. ACTA merancang, memasang, dan merawat sistem ruang belajar."
+  },
+  "sports-entertainment-venue": {
+    "pain": "2ff1ff8cca9e3df8",
+    "scope": "fbcec2c666255dec",
+    "cta": "Tell us about your venue — we design the audio and the videotron.",
+    "headline": "Heard and seen — even over the roar.",
+    "intro": "Audio dan videotron venue yang tetap terdengar dan terbaca saat ribuan orang bersorak.",
+    "annotations": "e7715640081452e2",
+    "seoDescription": "Audio dan videotron venue yang tetap terdengar dan terbaca saat ribuan orang bersorak. Dirancang, dipasang, dan dirawat oleh ACTA."
+  }
+}

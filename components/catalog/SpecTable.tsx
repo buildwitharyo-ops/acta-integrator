@@ -48,7 +48,7 @@ export function SpecTable({
   }
 
   return (
-    <section>
+    <section id="spesifikasi" className="scroll-mt-24">
       <h2 className="display-md">Spesifikasi</h2>
       <div className="mt-6 overflow-x-auto rounded-lg border border-border">
         <table className="w-full border-collapse text-left">

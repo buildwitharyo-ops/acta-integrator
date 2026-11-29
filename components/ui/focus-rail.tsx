@@ -11,12 +11,15 @@ export type FocusRailItem = {
   title: string;
   description?: string;
   imageSrc: string;
+  imageAlt?: string;
+  imageSrcSet?: string;
   href?: string;
   meta?: string;
 };
 
 interface FocusRailProps {
   items: FocusRailItem[];
+  landscape?: boolean;
   initialIndex?: number;
   loop?: boolean;
   autoPlay?: boolean;
@@ -50,6 +53,7 @@ const TAP_SPRING = { type: "spring", stiffness: 450, damping: 18, mass: 1 } as c
 export function FocusRail({
   items,
   initialIndex = 0,
+  landscape = false,
   loop = true,
   autoPlay = false,
   interval = 4000,
@@ -125,6 +129,7 @@ export function FocusRail({
       className={cn(
         "group relative flex h-[600px] w-full select-none flex-col overflow-hidden overflow-x-hidden bg-neutral-950 text-white",
         "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E4A548]",
+        landscape && "h-auto",
         className,
       )}
       onMouseEnter={() => setIsHovering(true)}
@@ -145,7 +150,7 @@ export function FocusRail({
             className="absolute inset-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={activeItem.imageSrc} onError={onImgError} alt="" className="h-full w-full object-cover blur-3xl saturate-200" />
+            <img src={activeItem.imageSrc} srcSet={activeItem.imageSrcSet} sizes={landscape ? "480px" : undefined} loading="lazy" onError={onImgError} alt="" className="h-full w-full object-cover blur-3xl saturate-200" />
             <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/50 to-transparent" />
           </motion.div>
         </AnimatePresence>
@@ -154,7 +159,7 @@ export function FocusRail({
       {/* Main stage. */}
       <div className="relative z-10 flex flex-1 flex-col justify-center px-4 md:px-8">
         <motion.div
-          className="relative mx-auto flex h-[360px] w-full max-w-6xl cursor-grab items-center justify-center [perspective:1200px] active:cursor-grabbing"
+          className={cn("relative mx-auto flex w-full max-w-6xl cursor-grab items-center justify-center [perspective:1200px] active:cursor-grabbing", landscape ? "h-[min(48vw,400px)]" : "h-[360px]")}
           drag="x"
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={0.2}
@@ -170,7 +175,7 @@ export function FocusRail({
             const isCenter = offset === 0;
             const dist = Math.abs(offset);
 
-            const xOffset = offset * 320;
+            const xOffset = landscape ? `${offset * 103}%` : offset * 320;
             const zOffset = -dist * 180;
             const scale = isCenter ? 1 : 0.85;
             const rotateY = offset * -20;
@@ -183,6 +188,7 @@ export function FocusRail({
                 key={absIndex}
                 className={cn(
                   "absolute aspect-[3/4] w-[240px] rounded-2xl border-t border-white/20 bg-neutral-900 shadow-2xl transition-shadow duration-300 md:w-[300px]",
+                  landscape && "aspect-video w-[min(82vw,680px)] md:w-[min(82vw,680px)]",
                   isCenter ? "z-20 shadow-white/10" : "z-10",
                 )}
                 initial={false}
@@ -203,8 +209,11 @@ export function FocusRail({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={item.imageSrc}
+                  srcSet={item.imageSrcSet}
+                  sizes={landscape ? "(min-width: 830px) 680px, 82vw" : "300px"}
+                  loading="lazy"
                   onError={onImgError}
-                  alt={item.title}
+                  alt={item.imageAlt ?? item.title}
                   className="pointer-events-none h-full w-full rounded-2xl object-cover"
                 />
                 <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-white/10 to-transparent" />
@@ -219,7 +228,7 @@ export function FocusRail({
           <div
             aria-live="polite"
             aria-atomic="true"
-            className="flex h-32 flex-1 flex-col items-center justify-center text-center md:items-start md:text-left"
+            className={cn("flex flex-1 flex-col items-center justify-center text-center md:items-start md:text-left", landscape ? "min-h-32" : "md:h-32")}
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -248,7 +257,7 @@ export function FocusRail({
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
-              <span className="min-w-[40px] text-center font-mono text-xs text-neutral-500">
+              <span className={cn("min-w-[40px] text-center font-mono text-xs text-neutral-500", landscape && "text-neutral-300")}>
                 {activeIndex + 1} / {count}
               </span>
               <button

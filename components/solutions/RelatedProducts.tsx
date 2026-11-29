@@ -4,9 +4,11 @@ import { ProductCard, type ProductCardData } from "@/components/catalog/ProductC
 export function RelatedProducts({
   products,
   categorySlug,
+  heading = "Technology We Work With",
 }: {
   products: ProductCardData[];
   categorySlug?: string | null;
+  heading?: string;
 }) {
   if (products.length === 0) return null;
 
@@ -15,7 +17,7 @@ export function RelatedProducts({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mono-label text-accent-text">TECHNOLOGY</p>
-          <h2 className="display-lg mt-3">Technology We Work With</h2>
+          <h2 className="display-lg mt-3">{heading}</h2>
         </div>
         {categorySlug ? (
           <Link

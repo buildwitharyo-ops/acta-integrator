@@ -36,7 +36,7 @@ export function ProductCtaPanel({
     <button
       type="button"
       onClick={() => setOpen(true)}
-      className="inline-flex h-11 w-full items-center justify-center rounded-pill px-6 text-[0.95rem] font-medium text-foreground ring-1 ring-inset ring-border transition-colors hover:bg-card"
+      className="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-pill px-2 text-sm sm:px-4 sm:text-[0.95rem] font-medium text-foreground ring-1 ring-inset ring-border transition-colors hover:bg-card"
     >
       Kirim via Form
     </button>
@@ -44,8 +44,8 @@ export function ProductCtaPanel({
 
   return (
     <>
-      <div className="hidden lg:block">
-        <div className="sticky top-24 rounded-xl border border-border bg-card p-6">
+      <div className="sticky top-24 hidden lg:block">
+        <div className="rounded-xl border border-border bg-card p-5">
           <p className="mono-label text-accent-text">MINTA PENAWARAN</p>
           <p className="body-sm mt-2 text-muted-foreground">
             Harga mengikuti konfigurasi & kebutuhan project. Tim kami bantu susun penawaran.
@@ -75,7 +75,7 @@ export function ProductCtaPanel({
         )}
       >
         <div className="flex items-center gap-3">
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <WhatsAppCTA
               context="product"
               name={productName}
@@ -84,10 +84,10 @@ export function ProductCtaPanel({
               size="default"
               trackContext="detail"
               quoteSlugs={[slug]}
-              className="w-full"
+              className="w-full px-2 text-sm sm:text-[0.95rem]"
             />
           </div>
-          <div className="w-32">{formButton}</div>
+          <div className="w-28 sm:w-32">{formButton}</div>
         </div>
       </div>
 
