@@ -1,0 +1,196 @@
+.panel {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.panel :global(.ap-field) {
+  margin-block: 5px;
+}
+
+.panel :global(.ap-field) > :is(input, select),
+.surfaces :global(.ap-field) > :is(input, select) {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel .disclosure,
+.surfaces.disclosure {
+  margin: 4px 0 0;
+  border-block-start: 1px solid hsl(var(--border));
+}
+
+.disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+}
+
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-inline: auto 4px;
+  border: solid hsl(var(--muted-foreground));
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.disclosure[open] > summary::after {
+  transform: translateY(1px) rotate(225deg);
+}
+
+.panel .add {
+  margin: 0 0 10px;
+}
+
+.panel .subheading {
+  margin: 8px 0 3px;
+  font-size: 13px;
+}
+
+.parameterGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 10px;
+}
+
+.panel .profile {
+  margin-block: 2px 10px;
+  font-size: 12px;
+}
+
+.remove,
+.edit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.remove {
+  color: hsl(var(--muted-foreground));
+}
+
+.remove:hover {
+  color: hsl(var(--destructive));
+}
+
+.edit {
+  min-width: 0;
+  justify-content: flex-end;
+  color: hsl(var(--accent-text));
+  overflow-wrap: anywhere;
+}
+
+.edit svg {
+  flex-shrink: 0;
+}
+
+.findingHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.finding .findingHeader h3 {
+  margin-block: 12px;
+}
+
+.metrics > div {
+  padding-block: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metrics > div:last-child {
+  border: 0;
+}
+
+.panel .warnings {
+  margin-block: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.warnings li {
+  margin: 4px 0;
+}
+
+.panel .unavailable {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.surfaces .material {
+  display: grid;
+  grid-template-columns: minmax(50px, .5fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0;
+}
+
+.panel .add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px 8px;
+}
+
+.add :global(.ap-field) {
+  grid-column: 1;
+  margin: 0;
+}
+
+.add > button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+}
+
+.spec {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  margin: 5px 0;
+  font-size: 12px;
+}
+
+.spec dt {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: hsl(var(--muted-foreground));
+}
+
+.spec dd {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sources {
+  border-top: 1px solid hsl(var(--border));
+  margin-block: 12px 4px;
+  padding-top: 5px;
+}
+
+.sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 15px;
+  font-size: 12px;
+  color: hsl(var(--accent-text));
+}

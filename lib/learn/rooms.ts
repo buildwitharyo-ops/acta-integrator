@@ -233,7 +233,7 @@ const RUANG_RAPAT: RoomArchetype = {
   publishedAt: "2026-08-07",
   reviewedAt: "2026-08-07",
   intro: [
-    "Ruang rapat delapan sampai dua belas orang adalah unit dasar gedung perkantoran di Indonesia. Ukurannya nyaris seragam karena dibentuk oleh modul kolom dan lebar meja, bukan oleh kebutuhan audio visual — dan justru karena itu masalahnya juga seragam. Halaman ini menghitung ruangan tipikal itu sampai selesai, dengan mesin yang sama yang menjalankan kalkulator publik di situs ini.",
+    "Ruang rapat delapan sampai dua belas orang adalah unit dasar gedung perkantoran di Indonesia. Ukurannya nyaris seragam karena dibentuk oleh modul kolom dan lebar meja, bukan oleh kebutuhan audio visual — dan justru karena itu masalahnya juga seragam. Halaman ini menghitung ruangan tipikal itu sampai selesai, dengan masukan dan asumsi yang dapat diperiksa pada setiap tahap.",
     "Angka pada tabel di bawah bukan rekomendasi umum. Semuanya keluar dari satu set asumsi yang ditulis terbuka di bagian berikutnya, sehingga siapa pun bisa mengganti asumsi itu dengan dimensi ruangannya sendiri dan mendapat jawaban yang berbeda. Yang tidak berubah adalah metodenya.",
     "Prosa, daftar kegagalan, dan rekomendasi sistem di halaman ini ditulis tangan untuk ruangan ini. ACTA tidak membangkitkan halaman ruangan secara otomatis, dan tidak akan menerbitkan lebih dari delapan arketipe dalam satu tahun.",
   ],

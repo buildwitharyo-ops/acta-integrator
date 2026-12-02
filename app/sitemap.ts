@@ -4,7 +4,6 @@ import { ROOM_ARCHETYPE_SLUGS } from "@/lib/learn/rooms";
 import { getArticles } from "@/lib/queries/articles";
 import { getPublishedLessonCount } from "@/lib/queries/learn/lessons";
 import { getLearnPaths } from "@/lib/queries/learn/paths";
-import { getLearnToolSlugs } from "@/lib/queries/learn/tools";
 import { getProductCategories, getProducts } from "@/lib/queries/products";
 import { getSolutions } from "@/lib/queries/solutions";
 import { SITE_URL } from "@/lib/site-url";
@@ -20,7 +19,7 @@ import { SITE_URL } from "@/lib/site-url";
 // Entries with no timestamp to report (static routes, category hubs whose view exposes no updated_at)
 // emit a bare <loc> rather than a fabricated date.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [solutions, products, categories, news, learn, lessonCount, learnPaths, toolSlugs] =
+  const [solutions, products, categories, news, learn, lessonCount, learnPaths] =
     await Promise.all([
       getSolutions(),
       getProducts(),
@@ -29,7 +28,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       getArticles("learn"),
       getPublishedLessonCount(),
       getLearnPaths(),
-      getLearnToolSlugs(),
     ]);
 
   const url = (path: string) => `${SITE_URL}${path}`;
@@ -38,8 +36,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The /learn launch gate (lib/learn/noindex.ts) also governs the sitemap. Below the
   // threshold every /learn page is `noindex`, and listing a noindex URL in a sitemap is
   // a contradictory signal — it asks Google to crawl a page that then tells it to leave.
-  // The calculators are exempt: they are complete, standalone, and correct on day one,
-  // and they do not depend on lesson volume to be worth indexing.
   const learnLaunched = lessonCount >= LEARN_LAUNCH_MIN_LESSONS;
 
   const staticEntries: MetadataRoute.Sitemap = [
@@ -50,8 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url("/contact") },
     { url: url("/about") },
     { url: url("/privasi") },
-    // Tool index is always listed — see the exemption above.
-    { url: url("/learn/alat") },
+    { url: url("/plan") },
     ...(learnLaunched
       ? [
           { url: url("/learn") },
@@ -61,12 +56,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ]
       : []),
   ];
-
-  // Calculators: BARE paths only. Any `?params` URL is noindex + canonical to the bare
-  // path (03 §12.1) and must never appear here.
-  const toolEntries: MetadataRoute.Sitemap = toolSlugs.map((slug) => ({
-    url: url(`/learn/alat/${slug}`),
-  }));
 
   const pathEntries: MetadataRoute.Sitemap = learnLaunched
     ? learnPaths
@@ -111,7 +100,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...newsEntries,
     ...learnEntries,
     ...pathEntries,
-    ...toolEntries,
     ...roomEntries,
   ];
 }

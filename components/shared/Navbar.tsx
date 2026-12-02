@@ -41,6 +41,7 @@ type NavCategory = {
 // SEO and lead strategy is built on. Giving both equal billing in the primary nav
 // splits attention between the surface that compounds and the one that decays.
 const LINKS = [
+  { label: "Plan", href: "/plan" },
   { label: "Learn", href: "/learn" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -85,6 +86,9 @@ export function Navbar({
   return (
     <header
       onMouseLeave={() => setOpen(null)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(null);
+      }}
       className={cn(
         "sticky top-0 z-50 border-b transition-colors duration-200",
         solid
@@ -322,6 +326,7 @@ function NavLink({
   return (
     <Link
       href={href}
+      prefetch={href === "/plan" ? false : undefined}
       className={cn(
         "rounded-pill px-3 py-2 text-[0.95rem] transition-colors",
         active ? "text-foreground" : "text-foreground/80 hover:text-foreground",
@@ -430,7 +435,7 @@ function MobileMenu({
         <ul className="mt-4 space-y-1 border-t border-border pt-4">
           {LINKS.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="block py-2 text-base text-foreground/90 hover:text-foreground">
+              <Link href={l.href} prefetch={l.href === "/plan" ? false : undefined} className="block py-2 text-base text-foreground/90 hover:text-foreground">
                 {l.label}
               </Link>
             </li>

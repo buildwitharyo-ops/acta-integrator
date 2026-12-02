@@ -1,0 +1,55 @@
+.figure {
+  margin: 12px 0 16px;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  background: #dddfd6;
+}
+.figure img,
+.figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  padding: 7px 12px;
+  font-size: 12px;
+}
+.figure figcaption span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+.capture {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+@media print {
+  .figure {
+    break-inside: avoid;
+    width: 100%;
+    border: 0.5pt solid #aaa;
+    border-radius: 0;
+    margin: 6pt 0 9pt;
+  }
+  .figure figcaption {
+    background: white;
+    color: #222;
+    padding: 4pt 6pt;
+    font-size: 9pt;
+  }
+  .capture {
+    display: none;
+  }
+}

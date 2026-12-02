@@ -1,3 +1,5 @@
+import { migrateEditorialLink } from "@/lib/plan/links";
+import { SITE_URL } from "@/lib/site-url";
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -46,7 +48,7 @@ function MarkedText({ text, marks }: { text: string; marks: TiptapMark[] | undef
         </GlossaryLink>
       );
     } else if (mark.type === "link") {
-      const href = typeof mark.attrs?.href === "string" ? mark.attrs.href : "#";
+      const href = typeof mark.attrs?.href === "string" ? migrateEditorialLink(mark.attrs.href, SITE_URL) : "#";
       const internal = href.startsWith("/") && !href.startsWith("//");
       node = internal ? (
         <Link href={href} className="text-accent-text underline underline-offset-2 hover:text-foreground">
@@ -168,7 +170,8 @@ function specRowsFrom(value: unknown): SpecRow[] {
     const label = attrString(row.label);
     const rowValue = attrString(row.value);
     if (!label || !rowValue) continue;
-    out.push({ label, value: rowValue, href: attrString(row.href) });
+    const href = attrString(row.href);
+    out.push({ label, value: rowValue, href: href ? migrateEditorialLink(href, SITE_URL) : null });
   }
   return out;
 }

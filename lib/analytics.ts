@@ -12,7 +12,11 @@ export type AnalyticsEvent =
   | "compare_add"
   | "compare_view"
   | "catalog_filter"
-  | "cta_click";
+  | "cta_click"
+  | "plan_open"
+  | "plan_first_edit"
+  | "plan_summary_open"
+  | "plan_inquiry_started";
 
 export function trackEvent(
   name: AnalyticsEvent,

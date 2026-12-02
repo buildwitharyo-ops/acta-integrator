@@ -105,7 +105,7 @@ export function GlossaryEntry({
       {hasLinks ? (
         <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2">
           {toolLinks.map((link) => (
-            <EntryLink key={link.href} href={link.href} label={link.label} kind="Alat" />
+            <EntryLink key={link.href} href={link.href} label={link.label} kind="Plan" />
           ))}
           {lessonLinks.map((link) => (
             <EntryLink key={link.href} href={link.href} label={link.label} kind="Pelajaran" />

@@ -7,7 +7,7 @@ export const alt = "ACTA — Learn";
 export default function Image() {
   return renderOgImage({
     eyebrow: "Learn",
-    title: "AV Knowledge, Explained.",
-    subtitle: "Panduan dan dasar-dasar sistem audio visual profesional.",
+    title: "Modul dan Artikel Audio Visual",
+    subtitle: "Jalur belajar, studi ruang, dan glosarium AV dari ACTA.",
   });
 }

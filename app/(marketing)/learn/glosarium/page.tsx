@@ -24,7 +24,7 @@ import {
 import { ORG_ID, breadcrumbNode } from "@/lib/jsonld";
 import { LEARN_LAUNCH_MIN_LESSONS, learnRobotsMeta } from "@/lib/learn/noindex";
 import { getLearnLessons, getPublishedLessonCount } from "@/lib/queries/learn/lessons";
-import { getLearnTools } from "@/lib/queries/learn/tools";
+import { LEARN_TOOL_SLUGS, TOOL_NAME, toolHref } from "@/lib/learn/cta";
 import { buildMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-url";
 
@@ -158,16 +158,14 @@ function techArticleNode(standards: readonly string[]) {
 }
 
 export default async function GlosariumPage() {
-  const [lessons, tools, publishedLessons] = await Promise.all([
+  const [lessons, publishedLessons] = await Promise.all([
     getLearnLessons(),
-    getLearnTools(),
     getPublishedLessonCount(),
   ]);
 
   // Related links resolve against what is actually published. An unresolved slug
   // is dropped, never rendered as a dead link or a "segera hadir" promise.
   const lessonBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]));
-  const toolBySlug = new Map(tools.map((tool) => [tool.slug, tool]));
 
   function lessonLinks(term: GlossaryTerm): GlossaryEntryLink[] {
     const out: GlossaryEntryLink[] = [];
@@ -180,9 +178,8 @@ export default async function GlosariumPage() {
 
   function toolLinks(term: GlossaryTerm): GlossaryEntryLink[] {
     const out: GlossaryEntryLink[] = [];
-    for (const slug of term.related?.tools ?? []) {
-      const tool = toolBySlug.get(slug);
-      if (tool) out.push({ href: `/learn/alat/${tool.slug}`, label: tool.name });
+    for (const slug of LEARN_TOOL_SLUGS) {
+      if (term.related?.tools?.includes(slug)) out.push({ href: toolHref(slug), label: TOOL_NAME[slug] });
     }
     return out;
   }

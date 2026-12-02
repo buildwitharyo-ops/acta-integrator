@@ -11,7 +11,7 @@ import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { CornerTicks } from "@/components/shared/CornerTicks";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { MeterDivider } from "@/components/shared/MeterDivider";
-import { LEARN_TOOL_BASE, TOOL_NAME, type LearnToolSlug } from "@/lib/learn/cta";
+import { LEARN_TOOL_SLUGS, TOOL_CTA_LABEL, toolHref } from "@/lib/learn/cta";
 import { fmt, fmtFixed } from "@/lib/learn/format";
 import { ORG_ID, breadcrumbNode } from "@/lib/jsonld";
 import { LEARN_LAUNCH_MIN_LESSONS, learnRobotsMeta } from "@/lib/learn/noindex";
@@ -30,7 +30,6 @@ import {
   type RoomNumbers,
 } from "@/lib/learn/rooms";
 import { getLearnLessons, getPublishedLessonCount } from "@/lib/queries/learn/lessons";
-import { getLearnToolSlugs } from "@/lib/queries/learn/tools";
 import { buildMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-url";
 
@@ -145,10 +144,9 @@ export default async function RuangDetailPage({ params }: { params: Promise<Para
   const room = getRoomArchetype(slug);
   if (!room) notFound();
 
-  const [publishedLessons, lessons, publishedToolSlugs] = await Promise.all([
+  const [publishedLessons, lessons] = await Promise.all([
     getPublishedLessonCount(),
     getLearnLessons(),
-    getLearnToolSlugs(),
     roomRevision(slug),
   ]);
 
@@ -166,13 +164,11 @@ export default async function RuangDetailPage({ params }: { params: Promise<Para
     .map((lessonSlug) => lessonBySlug.get(lessonSlug))
     .filter((lesson): lesson is NonNullable<typeof lesson> => Boolean(lesson));
 
-  const toolLinks = (Object.keys(TOOL_NAME) as LearnToolSlug[])
-    .filter((toolSlug) => publishedToolSlugs.includes(toolSlug))
-    .map((toolSlug) => ({
-      slug: toolSlug,
-      href: `${LEARN_TOOL_BASE}/${toolSlug}`,
-      name: TOOL_NAME[toolSlug],
-    }));
+  const toolLinks = LEARN_TOOL_SLUGS.map((slug) => ({
+    slug,
+    href: toolHref(slug),
+    name: TOOL_CTA_LABEL[slug],
+  }));
 
   const input = room.inputs.acoustics;
 
@@ -316,9 +312,8 @@ export default async function RuangDetailPage({ params }: { params: Promise<Para
           Bagaimana layar itu duduk di ruangan
         </h2>
         <p className="body-md mt-4 max-w-[62ch] text-muted-foreground">
-          Gambar di bawah dibuat oleh komponen yang sama dengan yang dipakai kalkulator ukuran
-          layar, dan diberi jawaban yang sama dengan tabel di atas — sehingga gambar dan tabel
-          tidak bisa berbeda. Di bawahnya ada tabel data yang memuat isi gambar dalam bentuk teks.
+          Gambar ini memperlihatkan posisi layar dan jarak pandang dari contoh di atas.
+          Tabel di bawah gambar memuat ukurannya dalam bentuk teks.
         </p>
         <RoomSection
           answer={numbers.display}

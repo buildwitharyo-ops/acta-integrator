@@ -13,7 +13,7 @@
  * language. The budget below is the machine-readable form of that rule.
  */
 
-import { fmtInt } from "@/lib/learn/format";
+import { planAnalysisHref } from "@/lib/plan/links";
 import type { LearnRoleId } from "@/lib/learn/roles";
 import { absoluteUrl } from "@/lib/site-url";
 
@@ -285,13 +285,6 @@ export function humanCtaDensityOk(humanCtaCount: number, totalLessons: number): 
  * T — tools
  * ------------------------------------------------------------------ */
 
-export const LEARN_TOOL_BASE = "/learn/alat";
-
-/**
- * The three v1 calculators. `learn_tools` in the database is the source of truth
- * for what is published; this constant exists only to type the hard-coded CTA
- * copy and the ukuran-layar → proyektor handoff below.
- */
 export const LEARN_TOOL_SLUGS = [
   "ukuran-layar",
   "rt60-sabine",
@@ -300,122 +293,19 @@ export const LEARN_TOOL_SLUGS = [
 
 export type LearnToolSlug = (typeof LEARN_TOOL_SLUGS)[number];
 
-/**
- * §13.2 T-class copy. The RT60 parenthetical is load-bearing: it pre-empts the
- * reflexive "ini pasti minta email dulu" before the reader has to wonder.
- */
 export const TOOL_CTA_LABEL: Record<LearnToolSlug, string> = {
-  "ukuran-layar": "Hitung dengan Kalkulator Ukuran Layar →",
-  "rt60-sabine":
-    "Coba angka ruangan Anda sendiri di Kalkulator RT60 (tanpa daftar, hasil bisa disalin)",
-  "throw-distance-proyektor":
-    "Hitung jarak lempar dan kecerahan proyektor di Kalkulator Proyektor →",
+  "ukuran-layar": "Coba ukuran layar di Plan",
+  "rt60-sabine": "Coba analisis akustik di Plan",
+  "throw-distance-proyektor": "Coba proyeksi di Plan",
 };
 
-/** Human name of each tool, for breadcrumbs, handoff copy and WhatsApp messages. */
 export const TOOL_NAME: Record<LearnToolSlug, string> = {
-  "ukuran-layar": "Kalkulator Ukuran Layar",
-  "rt60-sabine": "Kalkulator RT60",
-  "throw-distance-proyektor": "Kalkulator Throw Distance Proyektor",
+  "ukuran-layar": "Ukuran layar",
+  "rt60-sabine": "Waktu dengung",
+  "throw-distance-proyektor": "Jarak dan kecerahan proyektor",
 };
 
-/**
- * Build a tool URL with state carried in the query string.
- *
- * Numbers are written with a DOT decimal separator — the canonical share format
- * (§12.1). `parseNum()` reads both registers, so a hand-typed comma still works,
- * but every link the site generates uses the dot.
- */
-export function toolHref(
-  slug: string,
-  params?: Readonly<Record<string, string | number | null | undefined>>,
-): string {
-  const base = `${LEARN_TOOL_BASE}/${slug}`;
-  if (!params) return base;
-
-  const search = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) {
-    if (value === null || value === undefined || value === "") continue;
-    if (typeof value === "number") {
-      if (!Number.isFinite(value)) continue;
-      search.set(key, String(value));
-      continue;
-    }
-    search.set(key, value);
-  }
-
-  const query = search.toString();
-  return query ? `${base}?${query}` : base;
-}
-
-/**
- * Largest flat panel that exists as a commercial product (§12.2). Above this the
- * honest answer is a projector, not a bigger panel — so the display tool hands
- * off rather than printing a diagonal nobody can buy.
- */
-export const MAX_COMMERCIAL_PANEL_INCHES = 110;
-
-export function needsProjectorHandoff(requiredDiagonalInches: number): boolean {
-  return (
-    Number.isFinite(requiredDiagonalInches) &&
-    requiredDiagonalInches > MAX_COMMERCIAL_PANEL_INCHES
-  );
-}
-
-/**
- * Everything `<CalcHandoffCta>` needs to route a reader from one tool to the
- * next with their numbers already in the URL. Built by the source tool, never
- * hand-written in a page.
- */
-export type CalcHandoff = {
-  from: LearnToolSlug;
-  to: LearnToolSlug;
-  href: string;
-  eyebrow: string;
-  heading: string;
-  body: string;
-  label: string;
-  note?: string;
-};
-
-/**
- * `ukuran-layar` → `throw-distance-proyektor` (§12.2 edge case).
- *
- * Above 110" the honest answer is a projector or direct-view LED, not a bigger
- * panel — so the display tool stops printing a diagonal nobody can buy and hands
- * the reader over with the image width carried in the query string.
- *
- * Returns `null` when the required diagonal still fits a real product, so the
- * component only exists on the pages where the handoff is true.
- */
-export function buildProjectorHandoff(input: {
-  /** Diagonal DISCAS says the room needs, in inches. */
-  requiredDiagonalInches: number;
-  /** Image WIDTH in metres — the projector tool's `w` param, not the diagonal. */
-  imageWidthM: number;
-  /** Seed for the projector tool's throw-ratio field. Default 1,5 (common 1-chip DLP). */
-  throwRatio?: number;
-  /** Seed for the screen-gain field. Default 1,0 (matte white). */
-  gain?: number;
-}): CalcHandoff | null {
-  const { requiredDiagonalInches, imageWidthM, throwRatio = 1.5, gain = 1.0 } = input;
-  if (!needsProjectorHandoff(requiredDiagonalInches)) return null;
-  if (!Number.isFinite(imageWidthM) || imageWidthM <= 0) return null;
-
-  const diagonal = fmtInt(Math.round(requiredDiagonalInches));
-  const width = Math.round(imageWidthM * 100) / 100;
-
-  return {
-    from: "ukuran-layar",
-    to: "throw-distance-proyektor",
-    href: toolHref("throw-distance-proyektor", { w: width, tr: throwRatio, g: gain }),
-    eyebrow: "Batas panel komersial",
-    heading: `Ruangan ini butuh diagonal ${diagonal}" — di atas panel terbesar yang dijual (${MAX_COMMERCIAL_PANEL_INCHES}").`,
-    body: "Panel datar berhenti di 110 inci. Untuk gambar sebesar ini jawabannya proyektor atau LED direct-view, bukan panel yang lebih besar. Lebar gambar Anda kami bawa ke kalkulator berikutnya.",
-    label: "Lanjut ke Kalkulator Throw Distance Proyektor →",
-    note: "Kecerahan, bukan jarak lempar, yang paling sering gagal di ruangan Indonesia. Kalkulator berikutnya menghitung keduanya.",
-  };
-}
+export const toolHref = planAnalysisHref;
 
 /**
  * Ref-code axis for tool pages (§13.4). A calculator sits outside any jalur, so

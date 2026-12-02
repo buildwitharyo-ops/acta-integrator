@@ -97,7 +97,7 @@ export type CommandPaletteProps = {
 };
 
 const GLOSSARY_HREF = "/learn/glosarium";
-const TOOLS_HREF = "/learn/alat";
+const ARTICLES_HREF = "/learn#articles";
 
 export function CommandPalette({
   docs,
@@ -105,7 +105,7 @@ export function CommandPalette({
   onOpenChange,
   jalur = [],
   askEngineerHref,
-  placeholder = "Cari pelajaran, jalur, alat, atau istilah…",
+  placeholder = "Cari modul, artikel, atau istilah…",
   hotkeys = true,
 }: CommandPaletteProps) {
   const router = useRouter();
@@ -291,7 +291,7 @@ function StarterGroups({ jalur, go }: { jalur: readonly PaletteShortcut[]; go: G
       ) : null}
       <CommandGroup heading="Rujukan cepat">
         <ShortcutItem
-          item={{ label: "Alat & kalkulator", href: TOOLS_HREF, hint: "Hitung ukuran layar, RT60, jarak proyektor" }}
+          item={{ label: "Artikel ruang AV", href: ARTICLES_HREF, hint: "Ruang rapat, auditorium, dan rumah ibadah" }}
           go={go}
         />
         <ShortcutItem
@@ -358,7 +358,7 @@ function ZeroState({
           item={{ label: "Buka glosarium istilah AV", href: GLOSSARY_HREF }}
           go={go}
         />
-        <ShortcutItem item={{ label: "Lihat semua alat & kalkulator", href: TOOLS_HREF }} go={go} />
+        <ShortcutItem item={{ label: "Lihat artikel ruang AV", href: ARTICLES_HREF }} go={go} />
         {waHref ? (
           <CommandItem
             value="tanya-engineer"

@@ -5,12 +5,11 @@ import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { CornerTicks } from "@/components/shared/CornerTicks";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { MeterDivider } from "@/components/shared/MeterDivider";
-import { LEARN_TOOL_BASE, TOOL_NAME, type LearnToolSlug } from "@/lib/learn/cta";
+import { LEARN_TOOL_SLUGS, TOOL_CTA_LABEL, toolHref } from "@/lib/learn/cta";
 import { breadcrumbNode } from "@/lib/jsonld";
 import { LEARN_LAUNCH_MIN_LESSONS, learnRobotsMeta } from "@/lib/learn/noindex";
 import { ROOM_BASE_PATH, roomSummaries } from "@/lib/learn/rooms";
 import { getPublishedLessonCount } from "@/lib/queries/learn/lessons";
-import { getLearnToolSlugs } from "@/lib/queries/learn/tools";
 import { buildMetadata } from "@/lib/seo";
 
 /**
@@ -37,16 +36,16 @@ export const dynamic = "force-static";
 const COPY = {
   eyebrow: "ARSITEKTUR RUANG",
   headline: "Tiga ruangan, dihitung sampai selesai.",
-  lede: "Setiap angka di halaman-halaman ini keluar dari kalkulator yang sama dengan yang bisa Anda jalankan sendiri di situs ini. Bukan angka pengalaman, bukan angka yang disalin dari brosur — hasil mesin yang perhitungannya ditampilkan.",
+  lede: "Lihat bagaimana bentuk ruang, posisi kursi, dan pilihan material memengaruhi ukuran layar, waktu dengung, dan proyeksi. Setiap contoh menyertakan masukan dan hasil perhitungannya.",
   capHeading: "Kenapa hanya tiga, dan kenapa tidak akan pernah empat puluh",
   capBody: [
     "Membuat halaman ruangan secara otomatis itu mudah. Ambil tabel dimensi, kalikan dengan jenis ruangan, terbitkan empat puluh URL yang isinya hanya berbeda angka. Hasilnya terlihat seperti perpustakaan dan berperilaku seperti pabrik konten.",
     "Kami tidak melakukannya, dan alasannya bukan idealisme. Mesin pencari menilai sebuah direktori secara agregat: tiga puluh halaman tipis akan dibayar dengan peringkat halaman-halaman yang benar-benar bagus di direktori yang sama. Batasnya ditetapkan di depan supaya tidak digeser saat sedang butuh trafik — maksimal delapan arketipe dalam satu tahun, ditulis tangan, tidak lebih dari dua per bulan.",
-    "Konsekuensinya jelas: kalau ruangan Anda tidak ada di sini, halaman ini tidak akan berpura-pura punya jawabannya. Yang bisa Anda lakukan adalah menjalankan kalkulatornya dengan dimensi ruangan Anda sendiri.",
+    "Konsekuensinya jelas: kalau ruangan Anda tidak ada di sini, halaman ini tidak akan berpura-pura punya jawabannya. Untuk ruang rapat persegi panjang, Anda dapat mencoba dimensi sendiri di Plan.",
   ],
   methodHeading: "Dari mana angkanya",
   methodBody:
-    "Setiap arketipe menjalankan tiga mesin yang sama dengan kalkulator publik di situs ini, dengan satu masukan yang ditulis terbuka. Lebar layar pada halaman auditorium dan masjid bahkan tidak diketik: nilainya diambil langsung dari hasil perhitungan ukuran layar, lalu dipakai kalkulator proyektor — sehingga kedua angka itu tidak mungkin berbeda.",
+    "Setiap arketipe menyertakan asumsi dan hasil perhitungan ruang. Lebar layar pada halaman auditorium dan masjid bahkan tidak diketik: nilainya diambil langsung dari hasil perhitungan ukuran layar, lalu dipakai kalkulator proyektor — sehingga kedua angka itu tidak mungkin berbeda.",
   handHeading: "Yang ditulis tangan",
   handBody:
     "Prosa, daftar kegagalan lapangan, dan rekomendasi sistem ditulis satu per satu untuk tiap ruangan. Tidak ada satu pun kalimat di halaman-halaman itu yang dihasilkan dari template.",
@@ -66,19 +65,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RuangIndexPage() {
-  const [publishedLessons, publishedToolSlugs] = await Promise.all([
-    getPublishedLessonCount(),
-    getLearnToolSlugs(),
-  ]);
+  const publishedLessons = await getPublishedLessonCount();
 
   const summaries = roomSummaries();
   const indexable = publishedLessons >= LEARN_LAUNCH_MIN_LESSONS;
 
-  // Only link calculators that are actually published. An unresolved tool is
-  // dropped rather than rendered as a promise.
-  const toolLinks = (Object.keys(TOOL_NAME) as LearnToolSlug[])
-    .filter((slug) => publishedToolSlugs.includes(slug))
-    .map((slug) => ({ slug, href: `${LEARN_TOOL_BASE}/${slug}`, name: TOOL_NAME[slug] }));
+  const toolLinks = LEARN_TOOL_SLUGS.map((slug) => ({
+    slug,
+    href: toolHref(slug),
+    name: TOOL_CTA_LABEL[slug],
+  }));
 
   return (
     <>
@@ -139,7 +135,7 @@ export default async function RuangIndexPage() {
       </header>
 
       <div className="container">
-        <MeterDivider annotation="ANGKA DARI MESIN YANG SAMA DENGAN KALKULATORNYA" />
+        <MeterDivider annotation="STUDI RUANG AV" />
       </div>
 
       <section aria-label="Daftar arketipe ruang" className="container py-section">

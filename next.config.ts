@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createBundleAnalyzer from "@next/bundle-analyzer";
 import { IMAGE_REMOTE_HOSTS } from "./lib/image-hosts";
+import { RETIRED_TOOL_PATHS } from "./lib/plan/links";
 
 const withBundleAnalyzer = createBundleAnalyzer({ enabled: process.env.ANALYZE === "true" });
 
@@ -18,8 +19,20 @@ const legacyRedirects = [
 
 const nextConfig: NextConfig = {
   trailingSlash: false,
+  // Let the four retired routes handle either spelling in one hop.
+  skipTrailingSlashRedirect: true,
   async redirects() {
-    return legacyRedirects;
+    const exclusions = RETIRED_TOOL_PATHS.map((path) => path.slice(1)).join("|");
+    // Restore Next's trailingSlash:false normalization for every other page.
+    // Route-config Locations are relative, including behind a reverse proxy.
+    return [
+      {
+        source: `/:path((?!(?:${exclusions})/$).+)/`,
+        destination: "/:path",
+        permanent: true,
+      },
+      ...legacyRedirects,
+    ];
   },
   // Image Optimization is fully off Vercel's meter (see lib/image-loader.ts for the why).
   // Hobby allows 5.000 transformasi/bulan and bills one on every cache MISS *and STALE*; with

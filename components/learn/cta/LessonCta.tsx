@@ -66,7 +66,7 @@ export type LessonCtaProps = {
 const SECONDARY_EYEBROW = {
   "pelajaran-berikutnya": "Pelajaran berikutnya",
   jalur: "Jalur",
-  alat: "Hitung sendiri",
+  alat: "Coba di Plan",
 } as const;
 
 /**
@@ -144,7 +144,7 @@ function SecondaryLink({ secondary }: { secondary: LessonSecondaryCta }) {
   if (secondary.kind === "alat") {
     return (
       <TrackedLink
-        href={toolHref(secondary.tool, secondary.params)}
+        href={toolHref(secondary.tool)}
         prefetch={false}
         ctaId={`alat:${secondary.tool}`}
         location="akhir-pelajaran"

@@ -25,7 +25,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/privasi",
 });
 
-const UPDATED = "7 Agustus 2026";
+const UPDATED = "30 November 2026";
 
 export default function PrivasiPage() {
   return (
@@ -59,7 +59,7 @@ export default function PrivasiPage() {
               Anda bisa membaca seluruh materi di situs ini tanpa membuat akun, tanpa memberikan
               email, dan tanpa mengisi formulir apa pun. Kami tidak menjual data siapa pun. Data
               pribadi baru berpindah ke kami ketika <em>Anda</em> yang memulai kontak — menekan
-              tombol WhatsApp, mengirim hasil kalkulator, atau mengisi formulir konsultasi.
+              kirim di WhatsApp atau mengirim formulir konsultasi.
             </p>
           </section>
 
@@ -76,6 +76,13 @@ export default function PrivasiPage() {
               browser, dan tidak berpindah ke perangkat lain.
             </p>
 
+            <p className="mt-2 text-muted-foreground">
+              Plan menyimpan konfigurasi ruang di browser perangkat Anda. Saat Anda membuka
+              WhatsApp dari ringkasan Plan, dimensi ruang, jumlah tempat duduk, perangkat,
+              dan catatan yang ditampilkan diteruskan ke WhatsApp sebagai draf pesan.
+              Anda dapat memeriksanya sebelum mengirimkannya ke ACTA.
+            </p>
+
             <h3 className="mt-6 font-display text-lg font-medium">b. Analitik</h3>
             <p className="mt-2 text-muted-foreground">
               Kami memakai Google Analytics 4 untuk mengetahui halaman mana yang dibaca dan tombol
@@ -85,7 +92,7 @@ export default function PrivasiPage() {
 
             <h3 className="mt-6 font-display text-lg font-medium">c. Ketika Anda menghubungi kami</h3>
             <p className="mt-2 text-muted-foreground">
-              Jika Anda menekan tombol WhatsApp, menekan kirim pada hasil kalkulator, atau mengisi
+              Jika Anda mengirim pesan lewat WhatsApp atau mengirim
               formulir kontak, kami menerima apa yang Anda kirimkan: nama, nomor WhatsApp, perusahaan
               (bila diisi), dan konteks halaman asal — termasuk kode referensi pendek seperti{" "}
               <code className="mono-spec rounded bg-muted px-1.5 py-0.5 text-sm">AKU-08-4KM2</code>{" "}
@@ -120,7 +127,7 @@ export default function PrivasiPage() {
                 </thead>
                 <tbody className="text-muted-foreground">
                   <tr className="border-b border-border/60">
-                    <td className="py-2 pr-4">Data belajar di browser</td>
+                    <td className="py-2 pr-4">Data belajar dan ruang Plan di browser</td>
                     <td className="py-2 pr-4">Sampai Anda menghapusnya sendiri</td>
                   </tr>
                   <tr className="border-b border-border/60">

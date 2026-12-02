@@ -20,6 +20,7 @@ const RESOURCES = [
   { label: "Contact", href: "/contact" },
   { label: "Katalog Produk", href: "/products" },
   { label: "News", href: "/news" },
+  { label: "Plan", href: "/plan" },
   { label: "Learn with ACTA", href: "/learn" },
 ];
 
@@ -45,7 +46,7 @@ export function Footer({
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr] lg:gap-10">
           <div>
-            <Link href="/" aria-label="ACTA — Beranda" className="inline-block">
+            <Link href="/" aria-label="ACTA — Beranda" className="inline-flex min-h-11 min-w-11 items-center sm:min-h-0 sm:min-w-0">
               <ActaLogo className="h-10" />
             </Link>
             <p className="heading-lg mt-4 max-w-[16ch] text-foreground">
@@ -78,21 +79,21 @@ export function Footer({
 
           <FooterColumn label="Kontak">
             <li>
-              <WaLink href={waHref} waContext="footer" target="_blank" rel="noopener noreferrer" className="mono-spec inline-block py-1 text-muted-foreground transition-colors hover:text-foreground">
+              <WaLink href={waHref} waContext="footer" target="_blank" rel="noopener noreferrer" className="mono-spec inline-flex min-h-11 min-w-11 items-center py-1 sm:min-h-0 sm:min-w-0 text-muted-foreground transition-colors hover:text-foreground">
                 {formatWa(settings?.whatsapp_number)}
               </WaLink>
             </li>
             <li>
-              <a href={`mailto:${settings?.email ?? "acta.arc@gmail.com"}`} className="mono-spec inline-block py-1 text-muted-foreground transition-colors hover:text-foreground">
+              <a href={`mailto:${settings?.email ?? "acta.arc@gmail.com"}`} className="mono-spec inline-flex min-h-11 min-w-11 items-center py-1 sm:min-h-0 sm:min-w-0 text-muted-foreground transition-colors hover:text-foreground">
                 {settings?.email ?? "acta.arc@gmail.com"}
               </a>
             </li>
             <li>
-              <a href={`https://instagram.com/${(settings?.instagram ?? "@acta.integrator").replace("@", "")}`} target="_blank" rel="noopener noreferrer" className="mono-spec inline-block py-1 text-muted-foreground transition-colors hover:text-foreground">
+              <a href={`https://instagram.com/${(settings?.instagram ?? "@acta.integrator").replace("@", "")}`} target="_blank" rel="noopener noreferrer" className="mono-spec inline-flex min-h-11 min-w-11 items-center py-1 sm:min-h-0 sm:min-w-0 text-muted-foreground transition-colors hover:text-foreground">
                 {settings?.instagram ?? "@acta.integrator"}
               </a>
             </li>
-            <li className="mono-spec pt-1 text-muted-foreground/70">
+            <li className="mono-spec pt-1 text-muted-foreground">
               {settings?.city ?? "Jakarta, Indonesia"}
             </li>
           </FooterColumn>
@@ -102,7 +103,7 @@ export function Footer({
           <p className="caption text-muted-foreground">
             © {year} PT ACTA Solusi Teknologi. All rights reserved.
           </p>
-          <p className="caption text-muted-foreground/70">
+          <p className="caption text-muted-foreground">
             Instalasi Audio Visual Profesional · Integrator AV Indonesia
           </p>
         </div>
@@ -115,7 +116,7 @@ function FooterColumn({ label, children }: { label: string; children: React.Reac
   return (
     <div>
       <p className="mono-label mb-4 text-muted-foreground">{label}</p>
-      <ul className="space-y-2">{children}</ul>
+      <ul className="sm:space-y-2">{children}</ul>
     </div>
   );
 }
@@ -123,7 +124,7 @@ function FooterColumn({ label, children }: { label: string; children: React.Reac
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="body-sm inline-block py-1 text-muted-foreground transition-colors hover:text-foreground">
+      <Link href={href} prefetch={href === "/plan" ? false : undefined} className="body-sm inline-flex min-h-11 min-w-11 items-center py-1 sm:min-h-0 sm:min-w-0 text-muted-foreground transition-colors hover:text-foreground">
         {children}
       </Link>
     </li>

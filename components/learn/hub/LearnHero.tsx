@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
  *
  * Instead the headline column is **anchored to a spec panel on the same row**
  * (13 §L7): a labelled definition list of what actually exists — lessons, jalur,
- * calculators, last review month. It is the engineering-drawing register the
+ * articles, last review month. It is the engineering-drawing register the
  * whole site is built in, it is four facts rather than four giant numbers
  * (13 §O4 bans the stat strip), and it sets the asymmetric grid the sections
  * below reuse.
@@ -68,7 +68,7 @@ export function LearnHero({
 
       <div className="container relative py-expansive">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16">
-          <div className="max-w-[22ch] lg:max-w-none">
+          <div className="min-w-0">
             {eyebrow ? (
               <p className="mono-label text-muted-foreground">{eyebrow}</p>
             ) : null}

@@ -3,18 +3,18 @@ import { ResultReadout, type ResultTone } from "@/components/learn/alat/_shared/
 import { ShowTheMath, type MathStep } from "@/components/learn/alat/_shared/ShowTheMath";
 import { CornerTicks } from "@/components/shared/CornerTicks";
 import { fmt, fmtFixed, fmtInt, fmtRange } from "@/lib/learn/format";
-import { LEARN_TOOL_SLUGS, TOOL_CTA_LABEL, TOOL_NAME, type LearnToolSlug } from "@/lib/learn/cta";
+import { LEARN_TOOL_SLUGS, TOOL_CTA_LABEL, TOOL_NAME, toolHref, type LearnToolSlug } from "@/lib/learn/cta";
 
 import { computeScreenSize } from "@/components/learn/alat/ukuran-layar/calc";
-import { parseScreenSizeParams, screenSizeHref } from "@/components/learn/alat/ukuran-layar/params";
+import { parseScreenSizeParams } from "@/components/learn/alat/ukuran-layar/params";
 import { UKURAN_LAYAR_COPY } from "@/components/learn/alat/ukuran-layar/copy.id";
 
 import { computeRt60 } from "@/components/learn/alat/rt60-sabine/calc";
-import { parseRt60Params, rt60Href } from "@/components/learn/alat/rt60-sabine/params";
+import { parseRt60Params } from "@/components/learn/alat/rt60-sabine/params";
 import { RT60_COPY } from "@/components/learn/alat/rt60-sabine/copy.id";
 
 import { compute as computeThrow } from "@/components/learn/alat/throw-distance-proyektor/calc";
-import { parseParams as parseThrowParams, buildToolHref } from "@/components/learn/alat/throw-distance-proyektor/params";
+import { parseParams as parseThrowParams } from "@/components/learn/alat/throw-distance-proyektor/params";
 import { RESULT as THROW_RESULT, TOOL as THROW_TOOL } from "@/components/learn/alat/throw-distance-proyektor/copy.id";
 
 import { cn } from "@/lib/utils";
@@ -91,7 +91,7 @@ function buildView(tool: LearnToolSlug, preset: CalcPreset | undefined): EmbedVi
     const input = parseScreenSizeParams(query);
     const result = computeScreenSize(input);
     const base: Pick<EmbedView, "href" | "inputEcho" | "standards" | "verifiedAt" | "assumptions"> = {
-      href: screenSizeHref(input),
+      href: toolHref(tool),
       inputEcho: `Kursi terjauh ${fmtFixed(input.farthestViewerM, 1)} m · layar rencana ${fmtInt(input.plannedDiagonalIn)}"`,
       standards: UKURAN_LAYAR_COPY.standardChip,
       verifiedAt: UKURAN_LAYAR_COPY.verifiedAt,
@@ -123,7 +123,7 @@ function buildView(tool: LearnToolSlug, preset: CalcPreset | undefined): EmbedVi
     const { treatment } = result;
     const [targetMin, targetMax] = treatment.targetRange;
     return {
-      href: rt60Href(input),
+      href: toolHref(tool),
       inputEcho: `${fmtFixed(input.length, 1)} × ${fmtFixed(input.width, 1)} × ${fmtFixed(input.height, 1)} m · ${fmtInt(input.people)} orang`,
       headline: {
         label: RT60_COPY.result.headlineLabel,
@@ -148,7 +148,7 @@ function buildView(tool: LearnToolSlug, preset: CalcPreset | undefined): EmbedVi
   const { input } = parseThrowParams(query);
   const result = computeThrow(input);
   return {
-    href: buildToolHref(input),
+    href: toolHref(tool),
     inputEcho: `Throw ratio ${fmt(result.throwRatio)} · layar ${fmtFixed(result.screen.widthM, 1)} m · ${fmtInt(input.lumens)} lumen`,
     headline: {
       label: THROW_RESULT.brightnessLabel,
@@ -168,35 +168,7 @@ function buildView(tool: LearnToolSlug, preset: CalcPreset | undefined): EmbedVi
   };
 }
 
-/**
- * A calculator inside a lesson body (03-UI §11.3, §14.1).
- *
- * **Server-rendered, zero client JavaScript, a real number in the HTML.** The
- * engine behind each tool is a pure isomorphic `compute()` with no React imports,
- * which is the entire reason this component can exist: the same function that
- * runs on the tool page runs here at render time, so the lesson ships the answer
- * as text — for the reader before hydration, for a crawler, for an answer engine,
- * and for the reader who printed the page.
- *
- * Three rules this block follows, each of which is a decision rather than a
- * detail:
- *
- *  1. **The embed never reads `searchParams`** (§14.1). Its numbers come from the
- *     lesson's own preset, so `/learn/{slug}` stays byte-identical for every
- *     visitor and stays SSG. Interaction lives one click away, on the tool page,
- *     where dynamic rendering is correct.
- *  2. **`ShowTheMath` is CLOSED here and open on the tool page** (§12.5). In a
- *     lesson the substituted arithmetic is supporting evidence the reader may
- *     want; on the tool page it is the product.
- *  3. **The deep link carries the preset**, built by the tool's own href builder,
- *     so it omits defaults, orders params canonically and writes dot decimals.
- *     The reader arrives on the full calculator with this lesson's room already
- *     loaded, which is also the URL they paste into a WhatsApp group.
- *
- * No `next/dynamic({ ssr: false })`, no lazy panel, no skeleton: a widget that
- * renders an empty box until JS lands is exactly the failure this design exists
- * to avoid.
- */
+/** The article keeps its original, server-rendered worked example. Plan opens the related analysis. */
 export function CalcEmbed({ tool, preset, title, note, id, className }: CalcEmbedProps) {
   const view = buildView(tool, preset);
   const heading = title ?? TOOL_NAME[tool];
@@ -213,7 +185,7 @@ export function CalcEmbed({ tool, preset, title, note, id, className }: CalcEmbe
     >
       <CornerTicks size={10} />
 
-      <p className="mono-label text-muted-foreground">KALKULATOR</p>
+      <p className="mono-label text-muted-foreground">CONTOH PERHITUNGAN</p>
       <h3 className="heading-lg mt-2">{heading}</h3>
       <p className="mono-spec mt-2 text-muted-foreground">{view.inputEcho}</p>
       {note ? <p className="body-sm mt-3 text-foreground/85">{note}</p> : null}

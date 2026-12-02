@@ -26,7 +26,7 @@ import { tagsWithoutRoles } from "@/lib/learn/roles";
  * is FIXED, never relevance-ranked (§11.5): a stable shape is faster to scan on
  * repeat use and teaches the corpus's structure.
  */
-export const SEARCH_KIND_ORDER = ["jalur", "ruang", "pelajaran", "alat", "istilah"] as const;
+export const SEARCH_KIND_ORDER = ["jalur", "ruang", "pelajaran", "istilah"] as const;
 
 export type SearchKind = (typeof SEARCH_KIND_ORDER)[number];
 
@@ -35,7 +35,6 @@ export const SEARCH_KIND_LABEL: Record<SearchKind, string> = {
   jalur: "Jalur",
   ruang: "Arsitektur Ruang",
   pelajaran: "Pelajaran",
-  alat: "Alat",
   istilah: "Istilah",
 };
 
@@ -44,7 +43,6 @@ export const SEARCH_KIND_BADGE: Record<SearchKind, string> = {
   jalur: "JALUR",
   ruang: "RUANG",
   pelajaran: "PELAJARAN",
-  alat: "ALAT",
   istilah: "ISTILAH",
 };
 
@@ -83,13 +81,6 @@ export type PathInput = {
   role?: string | null;
 };
 
-export type ToolInput = {
-  slug: string;
-  name: string;
-  intro_md?: string | null;
-  standard_ref?: string | null;
-};
-
 export type RoomInput = {
   slug: string;
   title: string;
@@ -109,7 +100,6 @@ export type GlossaryInput = {
 export type SearchCorpusInput = {
   lessons?: readonly LessonInput[];
   paths?: readonly PathInput[];
-  tools?: readonly ToolInput[];
   rooms?: readonly RoomInput[];
   glossary?: readonly GlossaryInput[];
 };
@@ -182,19 +172,6 @@ export function pathDoc(path: PathInput): SearchDoc {
   };
 }
 
-export function toolDoc(tool: ToolInput): SearchDoc {
-  return {
-    kind: "alat",
-    slug: tool.slug,
-    href: `/learn/alat/${tool.slug}`,
-    title: tool.name,
-    excerpt: clampExcerpt(plainText(tool.intro_md)),
-    // The standard is how a specifier searches for a calculator: they type
-    // "AVIXA DISCAS" or "ISO 3382", not "kalkulator ukuran layar".
-    tags: tool.standard_ref ? [tool.standard_ref] : [],
-  };
-}
-
 export function roomDoc(room: RoomInput): SearchDoc {
   return {
     kind: "ruang",
@@ -235,7 +212,6 @@ export function buildSearchCorpus(input: SearchCorpusInput): SearchDoc[] {
     ...(input.paths ?? []).map(pathDoc),
     ...(input.rooms ?? []).map(roomDoc),
     ...(input.lessons ?? []).map(lessonDoc),
-    ...(input.tools ?? []).map(toolDoc),
     ...(input.glossary ?? []).map(glossaryDoc),
   ];
 
