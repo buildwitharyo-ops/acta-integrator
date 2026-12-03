@@ -105,6 +105,8 @@ test("load more, direct pagination and browser history preserve the catalog view
   await page.goForward({ waitUntil: "domcontentloaded" });
   await navigationExpect(navigation).toContainText("Halaman 2 dari");
   await navigation.getByRole("link", { name: "Sebelumnya" }).click();
+  await navigationExpect(page).toHaveURL(/\/products\/c\/audio$/);
+  await navigationExpect(navigation).toContainText("Halaman 1 dari");
   await navigationExpect(cards).toHaveCount(24);
   await page.getByRole("button", { name: "Muat lebih banyak" }).click();
   await navigationExpect(cards).toHaveCount(48);
