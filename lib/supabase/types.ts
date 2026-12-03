@@ -806,8 +806,33 @@ export type Database = {
         }
         Relationships: []
       }
+      inquiry_whatsapp_clicks: {
+        Row: {
+          id: string
+          created_at: string
+          context: string
+          page_path: string
+          acquisition_channel: string
+          acquisition_source: string
+          landing_path: string
+        }
+        Insert: {
+          id: string
+          created_at?: string
+          context: string
+          page_path: string
+          acquisition_channel: string
+          acquisition_source: string
+          landing_path: string
+        }
+        Update: Partial<Database["public"]["Tables"]["inquiry_whatsapp_clicks"]["Insert"]>
+        Relationships: []
+      }
       leads: {
         Row: {
+          acquisition_channel: string | null
+          acquisition_source: string | null
+          landing_path: string | null
           company: string | null
           created_at: string
           email: string | null
@@ -823,6 +848,9 @@ export type Database = {
           solution_slug: string | null
         }
         Insert: {
+          acquisition_channel?: string | null
+          acquisition_source?: string | null
+          landing_path?: string | null
           company?: string | null
           created_at?: string
           email?: string | null
@@ -838,6 +866,9 @@ export type Database = {
           solution_slug?: string | null
         }
         Update: {
+          acquisition_channel?: string | null
+          acquisition_source?: string | null
+          landing_path?: string | null
           company?: string | null
           created_at?: string
           email?: string | null
@@ -3066,6 +3097,10 @@ export type Database = {
           slug: string
           type: Database["public"]["Enums"]["article_type"]
         }[]
+      }
+      record_inquiry_whatsapp_click: {
+        Args: { p_id: string; p_bucket: string; p_context: string; p_page_path: string; p_channel: string; p_source: string; p_landing_path: string }
+        Returns: boolean
       }
       show_limit: { Args: never; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }

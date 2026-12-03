@@ -1,3 +1,4 @@
+import { FirstTouch } from "@/components/shared/FirstTouch";
 import { Footer } from "@/components/shared/Footer";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { Navbar } from "@/components/shared/Navbar";
@@ -35,6 +36,7 @@ export default async function MarketingLayout({
 
   return (
     <>
+      <FirstTouch whatsappNumber={settings?.whatsapp_number} />
       <JsonLd data={organizationNode({ email: settings?.email, instagram: settings?.instagram })} />
       <Navbar
         solutions={navSolutions}

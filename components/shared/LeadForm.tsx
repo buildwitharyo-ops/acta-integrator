@@ -1,6 +1,6 @@
 "use client";
 
-import { cloneElement, useState, type ReactElement } from "react";
+import { cloneElement, useRef, useState, type ReactElement } from "react";
 import { usePathname } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { firstTouch } from "@/lib/inquiry-attribution";
 import { trackEvent } from "@/lib/analytics";
 import { submitLead } from "@/lib/actions/leads";
 import { leadSchema, type LeadInput } from "@/lib/schemas/lead";
@@ -24,6 +25,8 @@ export function LeadForm({
   solutionSlug,
 }: LeadFormProps) {
   const pathname = usePathname();
+  const submissionId = useRef("");
+  const inFlight = useRef(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [done, setDone] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -44,24 +47,35 @@ export function LeadForm({
   });
 
   const onSubmit = async (values: LeadInput) => {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setStatus("submitting");
-    const fd = new FormData();
-    for (const [key, value] of Object.entries(values)) {
-      if (value != null) fd.set(key, String(value));
-    }
-    fd.set("page_url", pathname);
-
-    const res = await submitLead(fd);
-    if (res.ok) {
-      setDone(true);
-      const item = productSlug ?? solutionSlug ?? null;
-      trackEvent("generate_lead", { form_type: formType, item });
-      if (formType === "quote_form") {
-        trackEvent("quote_request", { product_slug: productSlug ?? null });
+    try {
+      const fd = new FormData();
+      for (const [key, value] of Object.entries(values)) {
+        if (value != null) fd.set(key, String(value));
       }
-    } else {
+      if (!submissionId.current) submissionId.current = crypto.randomUUID();
+      const acquisition = firstTouch();
+      fd.set("submission_id", submissionId.current);
+      fd.set("acquisition", JSON.stringify(acquisition));
+      fd.set("page_url", pathname);
+      const res = await submitLead(fd);
+      if (!res.ok) {
+        inFlight.current = false;
+        setStatus("error");
+        setErrorMsg(res.error);
+        return;
+      }
+      setDone(true);
+      if (res.leadId) {
+        trackEvent("generate_lead", { form_type: formType, item: productSlug ?? solutionSlug ?? null, acquisition_channel: acquisition.channel, acquisition_source: acquisition.source });
+        if (formType === "quote_form") trackEvent("quote_request", { product_slug: productSlug ?? null });
+      }
+    } catch {
+      inFlight.current = false;
       setStatus("error");
-      setErrorMsg(res.error);
+      setErrorMsg("Konfirmasi belum diterima. Coba kirim lagi.");
     }
   };
 

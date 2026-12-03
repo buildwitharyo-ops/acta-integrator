@@ -123,7 +123,7 @@ export function Navbar({
 
         <div className="hidden items-center gap-3 lg:flex">
           <ThemeToggle />
-          <WhatsAppCTA context="general" label="Konsultasi" size="sm" emphasis="orbit" />
+          <WhatsAppCTA trackContext="navbar" context="general" label="Konsultasi" size="sm" emphasis="orbit" />
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -444,7 +444,7 @@ function MobileMenu({
       </div>
 
       <div className="space-y-4 border-t border-border px-6 py-5">
-        <WhatsAppCTA context="general" label="Konsultasi" className="w-full" />
+        <WhatsAppCTA trackContext="navbar" context="general" label="Konsultasi" className="w-full" />
         <div className="flex flex-col gap-1">
           <a href={`mailto:${contact.email ?? "acta.arc@gmail.com"}`} className="mono-spec text-muted-foreground hover:text-foreground">
             {contact.email ?? "acta.arc@gmail.com"}

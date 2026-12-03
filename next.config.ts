@@ -18,6 +18,8 @@ const legacyRedirects = [
 ];
 
 const nextConfig: NextConfig = {
+  // Crawlers and JS-free clients need the canonical for each catalog page in the HTML head.
+  htmlLimitedBots: /.*/,
   trailingSlash: false,
   // Let the four retired routes handle either spelling in one hop.
   skipTrailingSlashRedirect: true,
@@ -26,6 +28,13 @@ const nextConfig: NextConfig = {
     // Restore Next's trailingSlash:false normalization for every other page.
     // Route-config Locations are relative, including behind a reverse proxy.
     return [
+      // The former WordPress service page and its slash variant now share the solutions hub.
+      // Match both before slash normalization so old links take a single permanent hop.
+      {
+        source: "/jasa-instalasi-audio-visual{/}?",
+        destination: "/solutions",
+        permanent: true,
+      },
       {
         source: `/:path((?!(?:${exclusions})/$).+)/`,
         destination: "/:path",

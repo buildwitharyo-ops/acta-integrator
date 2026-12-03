@@ -1,7 +1,7 @@
 "use client";
 
 import { buttonVariants } from "@/components/ui/button";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackWhatsApp } from "@/lib/analytics";
 import { buildWaLink, type WaContext } from "@/lib/wa";
 import { cn } from "@/lib/utils";
 
@@ -42,7 +42,7 @@ export function WhatsAppCTA({
 }: WhatsAppCTAProps) {
   const href = buildWaLink({ context, name, items, message });
   const track = () => {
-    trackEvent("whatsapp_click", { context: trackContext ?? context, item: name ?? items?.join(", ") ?? null });
+    trackWhatsApp(trackContext ?? context, { item: name ?? items?.join(", ") ?? null });
     if (quoteSlugs && quoteSlugs.length > 0) {
       trackEvent("quote_request", { product_slug: quoteSlugs.join(",") });
     }
@@ -52,6 +52,7 @@ export function WhatsAppCTA({
     return (
       <a
         href={href}
+        data-inquiry-wa=""
         target="_blank"
         rel="noopener noreferrer"
         onClick={track}
@@ -82,6 +83,7 @@ export function WhatsAppCTA({
   return (
     <a
       href={href}
+      data-inquiry-wa=""
       target="_blank"
       rel="noopener noreferrer"
       onClick={track}

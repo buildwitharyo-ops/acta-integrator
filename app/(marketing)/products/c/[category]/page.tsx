@@ -1,54 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { compareCatalogPriority } from "@/lib/catalog-groups";
+import { catalogQueryString, type CatalogSearchParams } from "@/lib/catalog";
+import { getCatalogListing } from "@/lib/queries/catalog-listing";
 import { CatalogBrowser } from "@/components/catalog/CatalogBrowser";
-import { GridSkeleton } from "@/components/catalog/GridSkeleton";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { breadcrumbNode, itemListNode } from "@/lib/jsonld";
-import { getCatalogProducts, getProductCategories, getSpecDefinitions } from "@/lib/queries/products";
-import { getSolutions, getSolutionsForCategory } from "@/lib/queries/solutions";
+import { getSolutionsForCategory } from "@/lib/queries/solutions";
 import { buildMetadata } from "@/lib/seo";
 
-type Params = { category: string };
+type Props = { params: Promise<{ category: string }>; searchParams: Promise<CatalogSearchParams> };
 
-export async function generateStaticParams() {
-  const categories = await getProductCategories();
-  return categories.filter((c) => c.slug).map((c) => ({ category: c.slug! }));
-}
-
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { category } = await params;
-  const categories = await getProductCategories();
-  const cat = categories.find((c) => c.slug === category);
-  if (!cat) return {};
+  const { categoryRow: cat, canonical, page } = await getCatalogListing(catalogQueryString(await searchParams), category);
+  if (!cat) notFound();
+  const label = page > 1 ? ` — Halaman ${page}` : "";
   return buildMetadata({
-    title: `${cat.name} — Katalog AV Komersial | ACTA`,
-    description:
-      cat.description ??
-      `Perangkat kategori ${cat.name} yang ACTA rancang, pasang, dan integrasikan. Minta penawaran sesuai kebutuhan project.`,
-    path: `/products/c/${category}`,
+    title: `${cat.name} — Katalog AV Komersial${label} | ACTA`,
+    description: cat.description ?? `Perangkat kategori ${cat.name} yang ACTA rancang, pasang, dan integrasikan. Minta penawaran sesuai kebutuhan project.`,
+    path: canonical,
   });
 }
 
-export default async function CategoryLandingPage({ params }: { params: Promise<Params> }) {
+export default async function CategoryLandingPage({ params, searchParams }: Props) {
   const { category } = await params;
-  const [products, categories, solutions, specDefs, relatedSolutions] = await Promise.all([
-    getCatalogProducts(),
-    getProductCategories(),
-    getSolutions(),
-    getSpecDefinitions(),
-    getSolutionsForCategory(category),
+  const [listing, relatedSolutions] = await Promise.all([
+    getCatalogListing(catalogQueryString(await searchParams), category), getSolutionsForCategory(category),
   ]);
-
-  const cat = categories.find((c) => c.slug === category);
-  if (!cat || !cat.slug) notFound();
-
-  const cats = categories.filter((c) => c.slug && c.name).map((c) => ({ slug: c.slug!, name: c.name! }));
-  const sols = solutions.filter((s) => s.id && s.slug && s.name).map((s) => ({ id: s.id!, slug: s.slug!, name: s.name! }));
-  const inCategory = products.filter((p) => p.category_slug === category).sort(compareCatalogPriority);
+  const { categoryRow: cat, products, categories, solutions, specDefs, state, page, pageItems, basePath } = listing;
+  if (!cat) notFound();
 
   const jsonLd = [
     breadcrumbNode([
@@ -56,7 +38,7 @@ export default async function CategoryLandingPage({ params }: { params: Promise<
       { name: "Katalog", path: "/products" },
       { name: cat.name ?? category, path: `/products/c/${category}` },
     ]),
-    itemListNode(inCategory.filter((p) => p.slug).map((p) => ({ name: p.name ?? p.slug!, path: `/products/${p.slug}` }))),
+    itemListNode(pageItems.filter((p) => p.slug).map((p) => ({ name: p.name ?? p.slug!, path: `/products/${p.slug}` }))),
   ];
 
   return (
@@ -95,16 +77,8 @@ export default async function CategoryLandingPage({ params }: { params: Promise<
         ) : null}
 
         <div className="mt-10">
-          <Suspense fallback={<GridSkeleton />}>
-            <CatalogBrowser
-              products={products}
-              categories={cats}
-              solutions={sols}
-              specDefs={specDefs}
-              forcedCategory={category}
-              basePath={`/products/c/${category}`}
-            />
-          </Suspense>
+          <CatalogBrowser products={products} categories={categories} solutions={solutions} specDefs={specDefs}
+            forcedCategory={category} basePath={basePath} state={state} page={page} />
         </div>
       </section>
     </>

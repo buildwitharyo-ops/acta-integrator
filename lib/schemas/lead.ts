@@ -8,8 +8,8 @@ export const leadSchema = z
     email: z.union([z.email("Email tidak valid"), z.literal("")]).optional(),
     phone: z.string().max(40).optional(),
     message: z.string().max(2000).optional(),
-    product_slug: z.string().max(160).optional(),
-    solution_slug: z.string().max(160).optional(),
+    product_slug: z.string().max(160).regex(/^[a-z0-9][a-z0-9-]*$/).optional(),
+    solution_slug: z.string().max(160).regex(/^[a-z0-9][a-z0-9-]*$/).optional(),
     page_url: z.string().min(1),
     // Honeypot — must stay empty; a filled value marks a bot.
     website: z.string().max(0).optional(),

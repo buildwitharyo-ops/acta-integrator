@@ -1,4 +1,4 @@
-const WA_NUMBER = "6281563905555";
+export const WA_NUMBER = "6281563905555";
 
 export type WaContext = "product" | "compare" | "solution" | "general";
 

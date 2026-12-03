@@ -24,7 +24,7 @@ export const EMPTY_FILTERS: FilterState = {
   sort: "recommended",
 };
 
-const RESERVED = new Set(["category", "group", "brand", "solution", "q", "sort"]);
+const RESERVED = new Set(["category", "group", "brand", "solution", "q", "sort", "page"]);
 const SORTS: SortKey[] = ["recommended", "newest", "brand", "name"];
 
 export function parseFilters(params: URLSearchParams, specKeys: Set<string>): FilterState {
@@ -168,14 +168,36 @@ export function applyFilters(
   });
 
   const sorted = [...filtered];
+  const textOrder = (a: string | null, b: string | null) => (a ?? "").localeCompare(b ?? "", "id");
   if (state.sort === "brand") {
-    sorted.sort((a, b) => (a.brand_name ?? "").localeCompare(b.brand_name ?? "") || (a.name ?? "").localeCompare(b.name ?? ""));
+    sorted.sort((a, b) => textOrder(a.brand_name, b.brand_name) || textOrder(a.name, b.name) || textOrder(a.slug, b.slug));
   } else if (state.sort === "name") {
-    sorted.sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));
+    sorted.sort((a, b) => textOrder(a.name, b.name) || textOrder(a.slug, b.slug));
   } else if (state.sort === "recommended") {
     sorted.sort(compareCatalogPriority);
   } else {
-    sorted.sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? ""));
+    sorted.sort((a, b) => textOrder(b.created_at, a.created_at) || textOrder(a.slug, b.slug));
   }
   return sorted;
+}
+
+export const CATALOG_PAGE_SIZE = 24;
+
+export type CatalogSearchParams = Record<string, string | string[] | undefined>;
+
+export function catalogQueryString(params: CatalogSearchParams): string {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (Array.isArray(value)) value.forEach((item) => query.append(key, item));
+    else if (value !== undefined) query.set(key, value);
+  }
+  return query.toString();
+}
+
+export function catalogPageHref(basePath: string, query: string, page: number): string {
+  const params = new URLSearchParams(query);
+  if (page > 1) params.set("page", String(page));
+  else params.delete("page");
+  const suffix = params.toString();
+  return suffix ? `${basePath}?${suffix}` : basePath;
 }

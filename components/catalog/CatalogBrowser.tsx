@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import {
@@ -17,10 +18,11 @@ import { cn } from "@/lib/utils";
 import {
   applyFilters,
   buildQuery,
+  CATALOG_PAGE_SIZE,
+  catalogPageHref,
   EMPTY_FILTERS,
   hasActiveFilters,
   numericBuckets,
-  parseFilters,
   type FilterState,
   type SortKey,
 } from "@/lib/catalog";
@@ -28,8 +30,6 @@ import type { CatalogProduct, SpecDefinition } from "@/lib/queries/products";
 import { WhatsAppCTA } from "@/components/shared/WhatsAppCTA";
 import { FilterSidebar, type SpecFacet } from "./FilterSidebar";
 import { ProductCard } from "./ProductCard";
-
-const BATCH = 24;
 
 const SORT_LABELS: Record<SortKey, string> = {
   recommended: "Rekomendasi",
@@ -43,6 +43,8 @@ type Props = {
   categories: { slug: string; name: string }[];
   solutions: { id: string; slug: string; name: string }[];
   specDefs: SpecDefinition[];
+  state: FilterState;
+  page: number;
   forcedCategory?: string;
   basePath?: string;
 };
@@ -52,29 +54,18 @@ export function CatalogBrowser({
   categories,
   solutions,
   specDefs,
+  state,
+  page,
   forcedCategory,
   basePath = "/products",
 }: Props) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [, startTransition] = useTransition();
-
-  const specKeys = useMemo(
-    () => new Set(specDefs.filter((d) => d.is_filterable && d.key).map((d) => d.key as string)),
-    [specDefs],
-  );
-
-  const urlState = useMemo(
-    () => parseFilters(new URLSearchParams(searchParams.toString()), specKeys),
-    [searchParams, specKeys],
-  );
-  const state = useMemo<FilterState>(
-    () => (forcedCategory ? { ...urlState, category: forcedCategory } : urlState),
-    [urlState, forcedCategory],
-  );
-
+  const [interactive, setInteractive] = useState(false);
+  // Server-rendered links work immediately; filter, sort and compare controls need their handlers.
+  useEffect(() => setInteractive(true), []);
   const [qInput, setQInput] = useState(state.q);
-  const [visible, setVisible] = useState(BATCH);
+  const [expanded, setExpanded] = useState<{ href: string; through: number } | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const solutionSlugToId = useMemo(() => new Map(solutions.map((s) => [s.slug, s.id])), [solutions]);
@@ -120,10 +111,6 @@ export function CatalogBrowser({
 
   // Keep the input in sync when q changes from outside (chip removal / reset).
   useEffect(() => setQInput(state.q), [state.q]);
-
-  // Reset the load-more window whenever the effective query changes.
-  const queryKey = searchParams.toString();
-  useEffect(() => setVisible(BATCH), [queryKey]);
 
   const activeCategory = forcedCategory ?? state.category;
   const groupChoices = useMemo(() => catalogGroupChoices(products, activeCategory), [products, activeCategory]);
@@ -198,7 +185,23 @@ export function CatalogBrowser({
   }, [activeCategory, specDefs, inCategory]);
 
   const results = useMemo(() => applyFilters(products, state, filterOpts), [products, state, filterOpts]);
-  const shown = results.slice(0, visible);
+  const pageCount = Math.max(1, Math.ceil(results.length / CATALOG_PAGE_SIZE));
+  const filterQuery = buildQuery(forcedCategory ? { ...state, category: null } : state);
+  const currentHref = catalogPageHref(basePath, filterQuery, page);
+  const through = expanded?.href === currentHref ? Math.min(pageCount, expanded.through) : page;
+  const shown = results.slice((page - 1) * CATALOG_PAGE_SIZE, through * CATALOG_PAGE_SIZE);
+
+  // Keep the expanded range on this history entry when returning from a product detail.
+  useEffect(() => {
+    const saved = window.history.state?.actaCatalogRange;
+    setExpanded(saved?.href === currentHref && Number.isInteger(saved.through) && saved.through >= page ? saved : null);
+  }, [currentHref, page]);
+
+  function loadMore() {
+    const range = { href: currentHref, through: through + 1 };
+    window.history.replaceState({ ...window.history.state, actaCatalogRange: range }, "");
+    setExpanded(range);
+  }
   const active = hasActiveFilters(state);
 
   // Handlers
@@ -259,7 +262,7 @@ export function CatalogBrowser({
   });
 
   return (
-    <div className="lg:grid lg:grid-cols-[280px_1fr] lg:gap-10">
+    <fieldset disabled={!interactive} aria-label="Daftar produk" className="min-w-0 lg:grid lg:grid-cols-[280px_1fr] lg:gap-10">
       <aside className="hidden lg:block">
         <div className="sticky top-24">{sidebar}</div>
       </aside>
@@ -372,18 +375,32 @@ export function CatalogBrowser({
               ))}
             </div>
 
-            {results.length > visible ? (
-              <div className="mt-10 flex flex-col items-center gap-3">
-                <p className="mono-spec text-muted-foreground">
-                  Menampilkan {shown.length} dari {results.length}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setVisible((v) => v + BATCH)}
-                  className="inline-flex h-11 items-center rounded-pill px-7 text-sm font-medium ring-1 ring-inset ring-border transition-colors hover:bg-card"
-                >
-                  Muat lebih banyak
-                </button>
+            {pageCount > 1 ? (
+              <div className="mt-10 flex flex-col items-center gap-4">
+                {through < pageCount ? (
+                  <button
+                    type="button"
+                    onClick={loadMore}
+                    className="inline-flex h-11 items-center rounded-pill px-7 text-sm font-medium ring-1 ring-inset ring-border transition-colors hover:bg-card"
+                  >
+                    Muat lebih banyak
+                  </button>
+                ) : null}
+                <nav aria-label="Halaman katalog" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+                  {page > 1 ? (
+                    <Link href={catalogPageHref(basePath, filterQuery, page - 1)} prefetch={false} rel="prev" className="py-2 text-accent-text hover:underline">
+                      Sebelumnya
+                    </Link>
+                  ) : null}
+                  <span className="mono-spec text-muted-foreground">
+                    Halaman {page}{through > page ? `–${through}` : ""} dari {pageCount}
+                  </span>
+                  {through < pageCount ? (
+                    <Link href={catalogPageHref(basePath, filterQuery, through + 1)} prefetch={false} rel="next" className="py-2 text-accent-text hover:underline">
+                      Berikutnya
+                    </Link>
+                  ) : null}
+                </nav>
               </div>
             ) : null}
           </>
@@ -393,7 +410,7 @@ export function CatalogBrowser({
       <div className="sr-only" aria-live="polite">
         {results.length} produk ditemukan
       </div>
-    </div>
+    </fieldset>
   );
 }
 

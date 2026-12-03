@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { TrackedLink } from "@/components/shared/TrackedLink";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { MeterDivider } from "@/components/shared/MeterDivider";
@@ -10,9 +11,9 @@ import { getSolutions } from "@/lib/queries/solutions";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Solusi Audio Visual Komersial per Tipe Ruang | ACTA",
+  title: "Jasa Instalasi Audio Visual untuk Ruang Komersial | ACTA",
   description:
-    "Smart meeting room, auditorium, ballroom hotel, PA gedung, smart classroom, dan lainnya — dirancang, dipasang, dan dirawat oleh satu integrator.",
+    "ACTA merancang, memasang, dan menguji sistem audio visual di Jakarta dan Tangerang. Lihat solusi per tipe ruang dan contoh instalasi dari proyek ACTA.",
   path: "/solutions",
 });
 
@@ -49,6 +50,33 @@ export default async function SolutionsHubPage() {
         <MeterDivider annotation="SIGNAL CHAIN" className="mt-8" />
 
         <SolutionsHubGrid solutions={solutions} />
+      </section>
+
+      <section aria-labelledby="layanan-instalasi" className="container pb-section">
+        <div className="grid gap-5 border-t border-border pt-8 md:grid-cols-2 md:gap-12">
+          <h2 id="layanan-instalasi" className="display-md max-w-[22ch] text-balance">
+            Jasa instalasi audio visual di Jakarta dan Tangerang
+          </h2>
+          <div className="body-md max-w-[62ch] space-y-4 text-muted-foreground">
+            <p>
+              Tim ACTA menyurvei ruang, merancang jalur audio dan video, lalu memasang serta
+              memprogram perangkat. Sebelum serah terima, kami menguji sistem sesuai cara ruang
+              dipakai dan melatih tim yang akan mengoperasikannya.
+            </p>
+            <p>
+              Di{" "}
+              <Link className="font-medium text-foreground underline underline-offset-4" href="/solutions/smart-meeting-room#proyek-triputra">
+                PT Triputra Agro Persada
+              </Link>
+              , enam preset mengatur audio dan tampilan untuk tiga ruang rapat berpartisi.
+              Di{" "}
+              <Link className="font-medium text-foreground underline underline-offset-4" href="/solutions/house-of-worship#proyek-acta">
+                Gereja St. John Bosco
+              </Link>
+              , operator memilih satu program gambar untuk empat TV dan tiga layar aula.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="container pb-expansive">

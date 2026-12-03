@@ -85,9 +85,11 @@ export default function PrivasiPage() {
 
             <h3 className="mt-6 font-display text-lg font-medium">b. Analitik</h3>
             <p className="mt-2 text-muted-foreground">
-              Kami memakai Google Analytics 4 untuk mengetahui halaman mana yang dibaca dan tombol
-              mana yang ditekan — dalam bentuk agregat. IP dianonimkan oleh GA4. Kami tidak memakai
-              analitik untuk mengidentifikasi Anda secara pribadi.
+              Kami mencatat halaman publik, sumber kunjungan awal dalam sesi, dan tombol konsultasi
+              WhatsApp yang dibuka. Browser menyimpan kanal kunjungan dan halaman pertama selama sesi tab.
+              Catatan klik memuat kategori sumber dan halaman, tanpa teks pencarian, isi pesan, nama,
+              alamat email, atau nomor telepon. Data formulir yang berhasil dikirim membawa konteks
+              sumber yang sama ke tim sales. Google Analytics 4 dapat digunakan bila dikonfigurasi.
             </p>
 
             <h3 className="mt-6 font-display text-lg font-medium">c. Ketika Anda menghubungi kami</h3>

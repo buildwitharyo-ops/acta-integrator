@@ -37,6 +37,7 @@ export function Hero({
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <WhatsAppCTA
+            trackContext="hero"
             context="general"
             label={content.cta_primary?.label ?? HERO_DEFAULTS.cta_primary_label}
             size="lg"

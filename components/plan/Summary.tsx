@@ -13,7 +13,7 @@ import {
   type RoomDocument,
 } from "@/lib/plan/model";
 import type { Finding } from "@/lib/plan/analysis";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackWhatsApp } from "@/lib/analytics";
 import { ProfileSources } from "./ProfileSources";
 import { SummaryVisual, useSummaryCapture } from "./SummaryVisual";
 
@@ -191,6 +191,7 @@ export function Summary({
       tab.opener = null;
       tab.location.replace(inquiryHref(message));
       setHandoff("attempted");
+      trackWhatsApp("plan");
       trackEvent("plan_inquiry_started");
     } catch {
       setHandoff("blocked");
@@ -246,6 +247,7 @@ export function Summary({
                 <a
                   className="ap-btn ap-primary"
                   href={inquiryHref(message)}
+                  data-inquiry-wa=""
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => {

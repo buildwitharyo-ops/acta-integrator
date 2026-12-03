@@ -76,7 +76,7 @@ export default async function ContactPage({
                 Butuh jawaban cepat? Chat tim kami — respons di jam kerja.
               </p>
               <div className="mt-4">
-                <WhatsAppCTA context="general" label="Chat via WhatsApp" emphasis="orbit" className="w-full [&>span]:w-full" />
+                <WhatsAppCTA trackContext="contact" context="general" label="Chat via WhatsApp" emphasis="orbit" className="w-full [&>span]:w-full" />
               </div>
             </div>
 

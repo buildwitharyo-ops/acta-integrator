@@ -1,4 +1,5 @@
 import "server-only";
+import type { Acquisition } from "@/lib/inquiry-attribution";
 import { createClient } from "@supabase/supabase-js";
 
 // Adapter to the separate ACTA-OS CRM project. This is the ONLY file that knows
@@ -6,6 +7,8 @@ import { createClient } from "@supabase/supabase-js";
 
 export type ForwardLead = {
   name: string;
+  website_lead_id: string;
+  acquisition: Acquisition | null;
   company?: string | null;
   email?: string | null;
   phone?: string | null;
@@ -88,13 +91,17 @@ async function forward(lead: ForwardLead): Promise<ForwardResult> {
 
   // 3. Lead — source/status fixed per contract; never write illegal fields.
   const notes = `web:${lead.page_url}; produk:${lead.product_slug ?? "-"}; solusi:${lead.solution_slug ?? "-"}; form:${lead.form_type}`;
+  const attribution = lead.acquisition;
+  const acquisitionNotes = attribution
+    ? `; kanal:${attribution.channel}; sumber:${attribution.source}; landing:${attribution.landing_path}`
+    : "";
   const inserted = await os.from("leads").insert({
     company_id: companyId,
     primary_contact_id: contactId,
     source: "website",
     status: "inbox",
     target_need: lead.message ?? null,
-    research_notes: notes,
+    research_notes: notes + `; website_lead_id:${lead.website_lead_id}` + acquisitionNotes,
     est_value: 0,
     solution_id: null,
     assigned_to: null,
@@ -127,8 +134,8 @@ function osReadClient() {
 }
 
 // research_notes is written as "web:{page_url}; produk:{slug}; solusi:{slug}; form:{form_type}".
-function parseNotes(notes: string | null): { page_url: string; product_slug: string; solution_slug: string; form: string } {
-  const out = { page_url: "", product_slug: "", solution_slug: "", form: "" };
+function parseNotes(notes: string | null) {
+  const out = { page_url: "", product_slug: "", solution_slug: "", form: "", website_lead_id: "", acquisition_channel: "", acquisition_source: "", landing_path: "" };
   if (!notes) return out;
   for (const part of notes.split(";")) {
     const idx = part.indexOf(":");
@@ -139,6 +146,10 @@ function parseNotes(notes: string | null): { page_url: string; product_slug: str
     else if (key === "produk") out.product_slug = val === "-" ? "" : val;
     else if (key === "solusi") out.solution_slug = val === "-" ? "" : val;
     else if (key === "form") out.form = val;
+    else if (key === "website_lead_id") out.website_lead_id = val;
+    else if (key === "kanal") out.acquisition_channel = val;
+    else if (key === "sumber") out.acquisition_source = val;
+    else if (key === "landing") out.landing_path = val;
   }
   return out;
 }
@@ -151,6 +162,10 @@ export type ActaOsLead = {
   contact_name: string | null;
   target_need: string | null;
   form: string;
+  website_lead_id: string;
+  acquisition_channel: string;
+  acquisition_source: string;
+  landing_path: string;
   page_url: string;
   product_slug: string;
   solution_slug: string;
@@ -177,10 +192,7 @@ function shapeLead(row: EmbeddedLead): ActaOsLead {
     company_name: row.companies?.name ?? null,
     contact_name: row.contacts?.name ?? null,
     target_need: row.target_need,
-    form: notes.form,
-    page_url: notes.page_url,
-    product_slug: notes.product_slug,
-    solution_slug: notes.solution_slug,
+    ...notes,
   };
 }
 

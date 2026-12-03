@@ -50,7 +50,7 @@ export function FinalCta({
             <p className="body-lg mt-4 max-w-[48ch] text-foreground/85">{projectIntro}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-            <WhatsAppCTA context="general" label="Chat on WhatsApp" size="lg" emphasis="orbit" />
+            <WhatsAppCTA trackContext="final_cta" context="general" label="Chat on WhatsApp" size="lg" emphasis="orbit" />
             <Button asChild variant="glass" size="lg">
               <TrackedLink href="/contact" ctaId="final_cta_kirim_kebutuhan" location="home_final_cta">
                 Send a project brief

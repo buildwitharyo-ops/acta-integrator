@@ -1,20 +1,24 @@
 "use server";
 
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { forwardLeadToActaOs } from "@/lib/acta-os";
 import { notifyOwnerOfLead } from "@/lib/notify";
-import { leadSchema, type ActionResult } from "@/lib/schemas/lead";
+import { z } from "zod";
+import { publicPath, readAcquisition } from "@/lib/inquiry-attribution";
+import { leadSchema } from "@/lib/schemas/lead";
 
-export async function submitLead(formData: FormData): Promise<ActionResult> {
+type Receipt = { ok: true; leadId: string | null } | { ok: false; error: string };
+
+export async function submitLead(formData: FormData): Promise<Receipt> {
   const str = (k: string) => {
     const v = formData.get(k);
     return typeof v === "string" && v.length > 0 ? v : undefined;
   };
 
   // Honeypot — bots fill the hidden 'website' field. Pretend success, store nothing.
-  if (str("website")) return { ok: true };
+  if (str("website")) return { ok: true, leadId: null };
 
   const parsed = leadSchema.safeParse({
     form_type: str("form_type"),
@@ -25,13 +29,30 @@ export async function submitLead(formData: FormData): Promise<ActionResult> {
     message: str("message"),
     product_slug: str("product_slug"),
     solution_slug: str("solution_slug"),
-    page_url: str("page_url") ?? "",
+    page_url: str("page_url") ? publicPath(str("page_url")) : "",
   });
   if (!parsed.success) {
     return { ok: false, error: parsed.error.issues[0]?.message ?? "Data tidak valid." };
   }
   const lead = parsed.data;
   const admin = createAdminClient();
+  const suppliedId = str("submission_id");
+  if (suppliedId && !z.uuid().safeParse(suppliedId).success) return { ok: false, error: "Referensi formulir tidak valid." };
+  const leadId = suppliedId ?? randomUUID();
+  const sameReceipt = async (): Promise<Receipt | null> => {
+    const { data } = await admin.from("leads").select("id, form_type, name, company, email, phone, message, page_url, product_slug, solution_slug")
+      .eq("id", leadId).maybeSingle();
+    if (!data) return null;
+    const fields = ["form_type", "name", "company", "email", "phone", "message", "page_url", "product_slug", "solution_slug"] as const;
+    const matches = fields.every((field) => (data[field] || null) === (lead[field] || null));
+    return matches ? { ok: true, leadId } : { ok: false, error: "Referensi ini sudah digunakan. Muat ulang untuk mengirim permintaan baru." };
+  };
+  if (suppliedId) {
+    const receipt = await sameReceipt();
+    if (receipt) return receipt;
+  }
+  let acquisition = null;
+  try { acquisition = readAcquisition(JSON.parse(str("acquisition") ?? "null")); } catch { /* Older clients may omit attribution. */ }
 
   // Rate limit: max 5/hour/IP, keyed by a hash of IP + day (no raw IP stored).
   const hdrs = await headers();
@@ -69,6 +90,10 @@ export async function submitLead(formData: FormData): Promise<ActionResult> {
   const { data: inserted, error } = await admin
     .from("leads")
     .insert({
+      id: leadId,
+      acquisition_channel: acquisition?.channel ?? null,
+      acquisition_source: acquisition?.source ?? null,
+      landing_path: acquisition?.landing_path ?? null,
       form_type: lead.form_type,
       name: lead.name,
       company: lead.company ?? null,
@@ -81,12 +106,18 @@ export async function submitLead(formData: FormData): Promise<ActionResult> {
     })
     .select("id")
     .single();
+  if (error?.code === "23505" && suppliedId) {
+    const receipt = await sameReceipt();
+    if (receipt) return receipt;
+  }
   if (error || !inserted) {
     return { ok: false, error: "Gagal menyimpan. Silakan hubungi kami via WhatsApp." };
   }
 
   // Forward to ACTA-OS — failure never fails the user's submit (10-TECH §6).
   const forward = await forwardLeadToActaOs({
+    website_lead_id: inserted.id,
+    acquisition,
     name: lead.name,
     company: lead.company,
     email: lead.email || null,
@@ -111,5 +142,5 @@ export async function submitLead(formData: FormData): Promise<ActionResult> {
     page_url: lead.page_url,
   }).catch(() => {});
 
-  return { ok: true };
+  return { ok: true, leadId: inserted.id };
 }

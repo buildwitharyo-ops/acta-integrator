@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
-import { trackEvent } from "@/lib/analytics";
+import { trackWhatsApp } from "@/lib/analytics";
 import {
   LEARN_CTA,
   LEARN_WA_CONTEXT,
@@ -113,8 +113,7 @@ export function WaLearnCta({
   const href = buildWaLink({ context: "general", message });
 
   const onClick = () => {
-    trackEvent("whatsapp_click", {
-      context: LEARN_WA_CONTEXT,
+    trackWhatsApp(LEARN_WA_CONTEXT, {
       ref: waRef,
       slug: slug ?? null,
       jalur: jalur ?? null,
@@ -126,6 +125,7 @@ export function WaLearnCta({
   const link = (
     <a
       href={href}
+      data-inquiry-wa=""
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}

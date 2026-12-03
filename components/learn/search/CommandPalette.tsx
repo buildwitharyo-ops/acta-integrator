@@ -1,5 +1,7 @@
 "use client";
 
+import { trackWhatsApp } from "@/lib/analytics";
+
 /**
  * ⌘K search over the static /learn payload (03 §11.5, §14.3).
  *
@@ -362,7 +364,10 @@ function ZeroState({
         {waHref ? (
           <CommandItem
             value="tanya-engineer"
-            onSelect={() => go(waHref, "learn_cta_click", { cta_type: "H1", slug: "search-zero" })}
+            onSelect={() => {
+              trackWhatsApp("learn_search");
+              go(waHref, "learn_cta_click", { cta_type: "H1", slug: "search-zero" });
+            }}
             className="min-h-11 cursor-pointer px-2 py-2 text-sm font-medium text-accent-text"
           >
             Tidak ketemu? Tanya langsung ke engineer ACTA →

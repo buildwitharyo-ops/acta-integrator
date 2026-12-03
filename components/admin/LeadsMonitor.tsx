@@ -127,11 +127,15 @@ function LeadDrawer({ lead, osUrl, onClose }: { lead: ActaOsLead | null; osUrl: 
             <Row label="Waktu" value={fmt(lead.created_at)} />
             <Row label="Kontak" value={lead.contact_name ?? "—"} />
             <Row label="Perusahaan" value={lead.company_name ?? "—"} />
-            <Row label="Sumber" value={formLabel(lead.form)} />
+            <Row label="Formulir" value={formLabel(lead.form)} />
+            {lead.acquisition_channel && <Row label="Kanal awal" value={lead.acquisition_channel} />}
+            {lead.acquisition_source && <Row label="Sumber awal" value={lead.acquisition_source} />}
+            {lead.landing_path && <Row label="Halaman pertama" value={lead.landing_path} />}
+            {lead.website_lead_id && <Row label="Referensi website" value={lead.website_lead_id} />}
             <Row label="Status" value={lead.status ?? "—"} />
             {lead.product_slug ? <Row label="Produk" value={lead.product_slug} /> : null}
             {lead.solution_slug ? <Row label="Solusi" value={lead.solution_slug} /> : null}
-            {lead.page_url ? <Row label="Halaman asal" value={lead.page_url} /> : null}
+            {lead.page_url ? <Row label="Halaman formulir" value={lead.page_url} /> : null}
             <div>
               <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Kebutuhan</div>
               <p className="mt-1 whitespace-pre-wrap text-foreground">{lead.target_need || "—"}</p>
