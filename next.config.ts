@@ -5,6 +5,8 @@ import { RETIRED_TOOL_PATHS } from "./lib/plan/links";
 
 const withBundleAnalyzer = createBundleAnalyzer({ enabled: process.env.ANALYZE === "true" });
 
+const legacyServicePath = "/jasa-instalasi-audio-visual";
+
 // Legacy SEO slugs → new solution routes (03 §5.2/5.3). permanent: true → 308 (≈301).
 const legacyRedirects = [
   { source: "/instalasi-audio-visual-gereja", destination: "/solutions/house-of-worship", permanent: true },
@@ -21,17 +23,19 @@ const nextConfig: NextConfig = {
   // Crawlers and JS-free clients need the canonical for each catalog page in the HTML head.
   htmlLimitedBots: /.*/,
   trailingSlash: false,
-  // Let the four retired routes handle either spelling in one hop.
+  // The migrated service and tools accept either spelling in one hop.
   skipTrailingSlashRedirect: true,
   async redirects() {
-    const exclusions = RETIRED_TOOL_PATHS.map((path) => path.slice(1)).join("|");
+    // Vercel promotes the generic 308 slash rule ahead of named redirects.
+    // Exclude one-hop destinations from that rule regardless of runtime ordering.
+    const exclusions = [legacyServicePath, ...RETIRED_TOOL_PATHS].map((path) => path.slice(1)).join("|");
     // Restore Next's trailingSlash:false normalization for every other page.
     // Route-config Locations are relative, including behind a reverse proxy.
     return [
       // The former WordPress service page and its slash variant now share the solutions hub.
       // Match both before slash normalization so old links take a single permanent hop.
       {
-        source: "/jasa-instalasi-audio-visual{/}?",
+        source: `${legacyServicePath}{/}?`,
         destination: "/solutions",
         permanent: true,
       },
