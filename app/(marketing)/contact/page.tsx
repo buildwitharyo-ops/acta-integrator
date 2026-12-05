@@ -61,7 +61,14 @@ export default async function ContactPage({
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-16">
           <div className="max-w-xl">
-            {solutionSlug ? (
+            {solutionSlug === "broadcast-podcast-studio" ? (
+              <div className="mb-6 border-l-2 border-primary pl-4">
+                <h2 className="heading-md">Brief studio</h2>
+                <p className="body-sm mt-2 text-muted-foreground">
+                  Ceritakan jenis produksi, jumlah pengisi acara, ukuran ruang jika ada, lokasi, dan target mulai produksi.
+                </p>
+              </div>
+            ) : solutionSlug ? (
               <p className="mono-label mb-4 rounded-md border border-border bg-muted/40 px-3 py-2 text-muted-foreground">
                 KONTEKS: {solutionSlug.replace(/-/g, " ").toUpperCase()}
               </p>

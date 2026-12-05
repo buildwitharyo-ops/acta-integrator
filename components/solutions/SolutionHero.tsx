@@ -3,6 +3,7 @@ import { homepageSolutionConcept } from "@/lib/homepage-solution-imagery";
 import type { HeroAnnotation } from "@/lib/solution-image-annotations";
 import styles from "./SolutionHero.module.css";
 import { WhatsAppCTA } from "@/components/shared/WhatsAppCTA";
+import { TrackedLink } from "@/components/shared/TrackedLink";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +14,7 @@ export function SolutionHero({
   waMessage,
   image,
   annotations,
+  formCta,
   hasProducts = true,
   hasProject = false,
 }: {
@@ -22,6 +24,7 @@ export function SolutionHero({
   waMessage?: string | null;
   image: SolutionImageSource;
   annotations: HeroAnnotation[];
+  formCta?: { href: string; label: string };
   hasProducts?: boolean;
   hasProject?: boolean;
 }) {
@@ -41,17 +44,28 @@ export function SolutionHero({
         ) : null}
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
-          <WhatsAppCTA
-            context="solution"
-            name={name}
-            message={waMessage ?? undefined}
-            label={meeting ? "Diskusikan ruang rapat" : "Minta Penawaran"}
-            emphasis="orbit"
-            size="lg"
-          />
+          {formCta ? (
+            <TrackedLink
+              href={formCta.href}
+              ctaId="solution_hero_form"
+              location={`solution_${image.slug}`}
+              className={buttonVariants({ size: "lg" })}
+            >
+              {formCta.label}
+            </TrackedLink>
+          ) : (
+            <WhatsAppCTA
+              context="solution"
+              name={name}
+              message={waMessage ?? undefined}
+              label={meeting ? "Diskusikan ruang rapat" : "Minta Penawaran"}
+              emphasis="orbit"
+              size="lg"
+            />
+          )}
           {split ? (
             <a href={meeting ? "#proyek-triputra" : "#proyek-acta"} className="inline-flex min-h-11 items-center px-2 text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-current">
-              {meeting ? "Lihat proyek Triputra" : "Lihat penerapan sistem"}
+              {meeting ? "Lihat proyek Triputra" : formCta ? "Lihat dokumentasi proyek" : "Lihat penerapan sistem"}
             </a>
           ) : hasProducts ? (
             <a href="#produk-terkait" className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}>

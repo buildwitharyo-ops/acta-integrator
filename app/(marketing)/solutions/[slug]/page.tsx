@@ -5,6 +5,7 @@ import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { JsonLd } from "@/components/shared/JsonLd";
 import type { SignalStage } from "@/components/shared/SignalChainDiagram";
 import { PainPoints } from "@/components/solutions/PainPoints";
+import { BroadcastStudioContent } from "@/components/solutions/BroadcastStudioContent";
 import { RelatedArticles } from "@/components/solutions/RelatedArticles";
 import { RelatedProducts } from "@/components/solutions/RelatedProducts";
 import { ScopePillars } from "@/components/solutions/ScopePillars";
@@ -79,6 +80,8 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
   }
 
   const meeting = slug === "smart-meeting-room";
+  const studio = slug === "broadcast-podcast-studio";
+  const studioBrief = studio ? { href: `/contact?solution=${slug}`, label: "Diskusikan brief studio" } : undefined;
   const guide = roomGuides[slug];
   const defaults = solutionDefaults[slug];
   const copy = (value: string) => meeting ? meetingRoomCopy(value) : value;
@@ -173,6 +176,7 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
           hero_image_alt: solution.hero_image_alt,
         }}
         annotations={annotations}
+        formCta={studioBrief}
         hasProject={!!guide}
         hasProducts={products.length > 0}
       />
@@ -187,7 +191,7 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
 
       {meeting && <MeetingRoomProject />}
       {meeting && <MeetingRoomSignal />}
-      {guide && <SolutionProject guide={guide} />}
+      {guide && (studio ? <BroadcastStudioContent guide={guide} /> : <SolutionProject guide={guide} />)}
 
       {showSystem ? (
         <SystemDesign
@@ -219,6 +223,8 @@ export default async function SolutionDetailPage({ params }: { params: Promise<P
         solutionName={name}
         solutionSlug={slug}
         waMessage={solution.wa_message}
+        formLabel={studioBrief?.label}
+        briefDescription={studioBrief ? "Ceritakan format acara, jumlah pengisi acara, dan target produksi agar tim ACTA bisa memetakan kebutuhan studio Anda." : undefined}
       />
     </>
   );

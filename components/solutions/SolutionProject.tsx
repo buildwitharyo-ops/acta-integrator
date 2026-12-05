@@ -28,7 +28,9 @@ export function SolutionProject({ guide }: { guide: RoomGuide }) {
                 <p className="body-md mt-4 max-w-[52ch] text-muted-foreground">{view.detail}</p>
               </div>
             </div>
-            <SignalChainDiagram className="mx-px mt-8" stages={view.stages.map(([label, sublabel]) => ({ label, sublabel }))} />
+            {view.stages?.length ? (
+              <SignalChainDiagram className="mx-px mt-8" stages={view.stages.map(([label, sublabel]) => ({ label, sublabel }))} />
+            ) : null}
           </TabsContent>
         ))}
       </Tabs>

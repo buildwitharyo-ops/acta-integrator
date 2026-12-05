@@ -44,7 +44,8 @@ export type ProjectView = {
   consequence: string;
   title: string;
   detail: string;
-  stages: [string, string][];
+  stages?: [string, string][];
+  source?: { href: string; label: string };
 };
 
 export type RoomGuide = {
@@ -184,25 +185,24 @@ export const roomGuides: Readonly<Record<string, RoomGuide | undefined>> = {
     question: "Di ruang mana jemaat perlu bisa mengikuti ibadah?",
   },
   "broadcast-podcast-studio": {
-    headline: "Studio untuk percakapan, rekaman dan siaran langsung.",
-    intro: "Pembawa acara perlu mendengar lawan bicara. Operator perlu melihat semua kamera, memeriksa suara, dan memilih apa yang akhirnya diterima penonton.",
-    projectTitle: "Dua alur produksi di Ronald Capital dan Noice",
+    headline: "Pembuatan studio broadcast dan podcast.",
+    intro: "ACTA mengintegrasikan mikrofon, kamera, monitor, dan kendali produksi untuk studio perusahaan, kampus, dan tim konten yang menyiapkan rekaman atau siaran langsung.",
+    projectTitle: "Studio Ronald Capital dan Noice",
     views: [
       {
-        tab: "Siaran multikamera", credit: "Ronald Capital · Broadcast & podcast studio", photo: ronald,
+        tab: "Produksi multikamera", credit: "Dokumentasi studio Ronald Capital · ACTA", photo: ronald,
         problem: "Sulit berpindah gambar ketika narasumber mulai berbicara.",
         consequence: "Jika pratinjau kamera dan kontrol program berjauhan, operator harus bolak-balik ketika percakapan sudah berpindah.",
-        title: "Menempatkan sumber gambar dalam jangkauan operator",
-        detail: "Di Ronald Capital, ACTA mengintegrasikan kamera, audio, layar dan kontrol operator untuk produksi studio. Penempatan perangkat mendukung pemilihan gambar selama percakapan berlangsung.",
-        stages: [["Kamera studio", "Sediakan sudut pembawa acara dan tamu."], ["Meja produksi", "Pantau sumber dan pilih gambar."], ["Program siaran", "Kirim hasil pilihan operator ke keluaran produksi."]],
+        title: "Ronald Capital",
+        detail: "ACTA mengintegrasikan kamera, audio, layar, dan kendali operator untuk produksi studio Ronald Capital. Foto proyek memperlihatkan mikrofon dan monitor di sekitar meja percakapan. Operator dapat memantau sumber dan memilih gambar selama produksi.",
       },
       {
-        tab: "Rekaman percakapan", credit: "Noice · Studio podcast", photo: noice,
+        tab: "Rekaman percakapan", credit: "Cuplikan set Get Wealth Soon · Noice", photo: noice,
         problem: "Suara tamu berubah ketika ia bergeser di kursi.",
         consequence: "Jarak bicara ke mikrofon dan posisi duduk perlu dicoba sebelum rekaman, bersama dengan framing kamera.",
-        title: "Menata set untuk pengisi acara yang duduk berhadapan",
-        detail: "Dokumentasi studio Noice memperlihatkan produksi podcast dengan beberapa pengisi acara. Posisi mikrofon dan kamera perlu mengikuti percakapan di set, termasuk ketika tamu menoleh.",
-        stages: [["Posisi duduk", "Tentukan arah percakapan dan garis pandang."], ["Mikrofon dan kamera", "Periksa suara dan gambar dari setiap kursi."], ["Rekaman", "Tinjau contoh hasil sebelum sesi utama."]],
+        title: "Noice",
+        detail: "Cuplikan Get Wealth Soon memperlihatkan tiga pengisi acara dengan mikrofon di dekat posisi bicara masing-masing. Sudut kamera lebar memperlihatkan seluruh set, sehingga penonton dapat mengikuti percakapan dan reaksi antarpembicara.",
+        source: { href: "https://open.noice.id/catalog/068b2420-f17e-4ca6-8e45-9fce55429e40", label: "Lihat seri Get Wealth Soon di Noice" },
       },
     ],
     scope: [["Format program", "Petakan jumlah pengisi acara, sudut kamera dan kebutuhan siaran atau rekaman."], ["Meja operator", "Susun pemantauan audio, pratinjau gambar dan kendali program."], ["Uji produksi", "Rekam percakapan singkat lalu tinjau perpindahan gambar dan level tiap mikrofon."]],
