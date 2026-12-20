@@ -8,6 +8,7 @@ import {
   FileSpreadsheet,
   FileText,
   Images,
+  GraduationCap,
   Inbox,
   LayoutDashboard,
   LayoutTemplate,
@@ -39,6 +40,7 @@ const NAV: NavItem[] = [
   { label: "Media", href: "/admin/media", icon: Images },
   { label: "Leads", href: "/admin/leads", icon: Inbox },
   { label: "Redirects", href: "/admin/redirects", icon: Signpost },
+  { label: "Academy", href: "/admin/academy", icon: GraduationCap, adminOnly: true },
   { label: "Settings", href: "/admin/settings", icon: SettingsIcon, adminOnly: true },
 ];
 

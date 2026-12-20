@@ -24,7 +24,7 @@
  * equivalent, even when both are correct.
  *
  * Groups are emitted in the fixed `SEARCH_KIND_ORDER`, never relevance-ordered,
- * and capped at four rows each.
+ * with space for a complete five-lesson Learn segment.
  *
  * PRIVACY: nothing here logs, stores or transmits the query. Free-text search is
  * the most reliable accidental-PII vector on any site, so the caller reports
@@ -128,6 +128,7 @@ function buildField(raw: string): IndexedField {
 
 type IndexedDoc = {
   doc: SearchDoc;
+  segment?: string;
   title: IndexedField;
   excerpt: IndexedField;
   tags: IndexedField;
@@ -148,9 +149,10 @@ export type SearchIndex = {
 export function createSearchIndex(docs: readonly SearchDoc[]): SearchIndex {
   const indexed = docs.map((doc) => ({
     doc,
+    segment: doc.segment ? normalizeWithMap(doc.segment).norm : undefined,
     title: buildField(doc.title),
     excerpt: buildField(doc.excerpt),
-    tags: buildField(doc.tags.join(" ")),
+    tags: buildField([...doc.tags, doc.segment].join(" ")),
     slug: buildField(doc.slug.replace(/-/g, " ")),
   }));
   return { docs: indexed, size: indexed.length };
@@ -452,13 +454,13 @@ export type SearchOutcome = {
 };
 
 export type SearchOptions = {
-  /** Rows per group. §11.5 fixes this at 4. */
+  /** Override the default row limit for all groups. */
   groupCap?: number;
   /** How many near-miss rows the zero state offers. */
   suggestLimit?: number;
 };
 
-/** §11.5 — every group is capped at four rows. */
+/** Regular keyword searches use compact groups. */
 export const GROUP_CAP = 4;
 
 export function searchLearn(
@@ -466,7 +468,6 @@ export function searchLearn(
   rawQuery: string,
   options: SearchOptions = {},
 ): SearchOutcome {
-  const groupCap = options.groupCap ?? GROUP_CAP;
   const q = prepareQuery(rawQuery);
   const empty: SearchOutcome = {
     query: rawQuery,
@@ -480,8 +481,12 @@ export function searchLearn(
   };
   if (empty.tooShort) return empty;
 
+  // An exact segment request opens its complete collection. A partial word
+  // such as "field" should still surface related glossary entries.
+  const segment = index.docs.filter(entry => entry.segment === q.norm);
+  const groupCap = options.groupCap ?? (segment.length || GROUP_CAP);
   const hits: SearchResult[] = [];
-  for (const entry of index.docs) {
+  for (const entry of segment.length ? segment : index.docs) {
     const scored = scoreDoc(entry, q);
     if (!scored) continue;
     hits.push({

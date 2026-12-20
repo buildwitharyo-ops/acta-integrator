@@ -19,9 +19,7 @@ import { cn } from "@/lib/utils";
  * first open and never before. The palette is mounted with `hotkeys={false}`
  * once it exists, so exactly one listener is live at a time.
  *
- * Search is an accelerator, never the only path to content: every jalur, tool
- * and lesson on /learn is reachable through server-rendered links, so this
- * component failing to load costs speed and nothing else.
+ * All Learn materials are also reachable through server-rendered links.
  *
  * SSR prints `Ctrl K` and swaps to `⌘K` after mount inside a fixed-width slot —
  * the Indonesian desktop market is overwhelmingly Windows, so `Ctrl K` is the
@@ -43,8 +41,8 @@ const DEFAULT_WA_SOURCE: LearnWaSource = {
 export type SearchTriggerProps = {
   /** The static corpus, built server-side with `buildSearchCorpus()`. */
   docs: readonly SearchDoc[];
-  /** Published jalur, offered in the palette's starting state. */
-  jalur?: readonly PaletteShortcut[];
+  /** Learn collection shortcuts shown before typing. */
+  shortcuts?: readonly PaletteShortcut[];
   /** Visible label on the pill. */
   label?: string;
   placeholder?: string;
@@ -60,7 +58,7 @@ export type SearchTriggerProps = {
 
 export function SearchTrigger({
   docs,
-  jalur,
+  shortcuts,
   label = "Cari materi",
   placeholder,
   waSource = DEFAULT_WA_SOURCE,
@@ -186,7 +184,7 @@ export function SearchTrigger({
           docs={docs}
           open={open}
           onOpenChange={setOpen}
-          jalur={jalur}
+          shortcuts={shortcuts}
           askEngineerHref={askEngineerHref}
           hotkeys={false}
           {...(placeholder ? { placeholder } : {})}

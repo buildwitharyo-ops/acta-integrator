@@ -1,9 +1,7 @@
 import type { MetadataRoute } from "next";
 import { LEARN_LAUNCH_MIN_LESSONS } from "@/lib/learn/noindex";
-import { ROOM_ARCHETYPE_SLUGS } from "@/lib/learn/rooms";
+import { materialHref, materials } from "@/lib/learn/studio";
 import { getArticles } from "@/lib/queries/articles";
-import { getPublishedLessonCount } from "@/lib/queries/learn/lessons";
-import { getLearnPaths } from "@/lib/queries/learn/paths";
 import { getProductCategories, getProducts } from "@/lib/queries/products";
 import { getSolutions } from "@/lib/queries/solutions";
 import { SITE_URL } from "@/lib/site-url";
@@ -19,24 +17,15 @@ import { SITE_URL } from "@/lib/site-url";
 // Entries with no timestamp to report (static routes, category hubs whose view exposes no updated_at)
 // emit a bare <loc> rather than a fabricated date.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [solutions, products, categories, news, learn, lessonCount, learnPaths] =
-    await Promise.all([
-      getSolutions(),
-      getProducts(),
-      getProductCategories(),
-      getArticles("news"),
-      getArticles("learn"),
-      getPublishedLessonCount(),
-      getLearnPaths(),
-    ]);
+  const [solutions, products, categories, news] = await Promise.all([
+    getSolutions(),
+    getProducts(),
+    getProductCategories(),
+    getArticles("news"),
+  ]);
 
   const url = (path: string) => `${SITE_URL}${path}`;
   const mod = (d?: string | null) => (d ? new Date(d) : undefined);
-
-  // The /learn launch gate (lib/learn/noindex.ts) also governs the sitemap. Below the
-  // threshold every /learn page is `noindex`, and listing a noindex URL in a sitemap is
-  // a contradictory signal — it asks Google to crawl a page that then tells it to leave.
-  const learnLaunched = lessonCount >= LEARN_LAUNCH_MIN_LESSONS;
 
   const staticEntries: MetadataRoute.Sitemap = [
     { url: url("/") },
@@ -47,25 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url("/about") },
     { url: url("/privasi") },
     { url: url("/plan") },
-    ...(learnLaunched
-      ? [
-          { url: url("/learn") },
-          { url: url("/learn/jalur") },
-          { url: url("/learn/ruang") },
-          { url: url("/learn/glosarium") },
-        ]
-      : []),
   ];
-
-  const pathEntries: MetadataRoute.Sitemap = learnLaunched
-    ? learnPaths
-        .filter((p) => p.slug)
-        .map((p) => ({ url: url(`/learn/jalur/${p.slug}`), lastModified: mod(p.updated_at) }))
-    : [];
-
-  const roomEntries: MetadataRoute.Sitemap = learnLaunched
-    ? ROOM_ARCHETYPE_SLUGS.map((slug) => ({ url: url(`/learn/ruang/${slug}`) }))
-    : [];
 
   const solutionEntries: MetadataRoute.Sitemap = solutions
     .filter((s) => s.slug)
@@ -83,13 +54,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((a) => a.slug)
     .map((a) => ({ url: url(`/news/${a.slug}`), lastModified: mod(a.updated_at ?? a.published_at) }));
 
-  const learnEntries: MetadataRoute.Sitemap = learnLaunched
-    ? learn
-        .filter((a) => a.slug)
-        .map((a) => ({
-          url: url(`/learn/${a.slug}`),
-          lastModified: mod(a.updated_at ?? a.published_at),
-        }))
+  const learnEntries: MetadataRoute.Sitemap = materials.length >= LEARN_LAUNCH_MIN_LESSONS
+    ? [{ url: url("/learn") }, ...materials.map(item => ({ url: url(materialHref(item.slug)) }))]
     : [];
 
   return [
@@ -99,7 +65,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...productEntries,
     ...newsEntries,
     ...learnEntries,
-    ...pathEntries,
-    ...roomEntries,
   ];
 }

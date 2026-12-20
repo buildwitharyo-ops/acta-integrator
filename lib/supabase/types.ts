@@ -39,6 +39,27 @@ export type Database = {
   }
   public: {
     Tables: {
+      academy_members: {
+        Row: {
+          email: string
+          role: "learner" | "mentor" | "candidate"
+          expires_at: string | null
+          is_active: boolean
+        }
+        Insert: {
+          email: string
+          role: "learner" | "mentor" | "candidate"
+          expires_at?: string | null
+          is_active?: boolean
+        }
+        Update: {
+          email?: string
+          role?: "learner" | "mentor" | "candidate"
+          expires_at?: string | null
+          is_active?: boolean
+        }
+        Relationships: []
+      }
       admin_users: {
         Row: {
           created_at: string

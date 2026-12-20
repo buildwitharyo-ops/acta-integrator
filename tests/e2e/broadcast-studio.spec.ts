@@ -56,8 +56,10 @@ test("the studio brief preserves the solution and first-touch referral through m
   const posted = page.waitForRequest((r) => r.method() === "POST" && Boolean(r.headers()["next-action"]));
   await page.getByRole("button", { name: "Kirim Permintaan" }).click();
   const action = await posted;
+  const contentType = action.headers()["content-type"];
+  expect(contentType).toBeDefined();
   const entries = [...(await new Response(Uint8Array.from(action.postDataBuffer()!), {
-    headers: { "Content-Type": action.headers()["content-type"] },
+    headers: { "Content-Type": contentType! },
   }).formData())];
   const field = (name: string) => entries.find(([key]) => key.replace(/^[$_]*\d+_/, "") === name)?.[1];
   expect(field("submission_id")).toMatch(/^[a-f0-9-]{36}$/i);

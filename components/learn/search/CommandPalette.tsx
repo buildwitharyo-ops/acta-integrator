@@ -25,8 +25,7 @@ import { trackWhatsApp } from "@/lib/analytics";
  *
  * ── PROGRESSIVE ENHANCEMENT ────────────────────────────────────────────────
  * Search is an accelerator, never a path. /learn must stay fully browsable with
- * JavaScript disabled — every lesson, every jalur, every room archetype reachable
- * by a plain link. Nothing here is allowed to become the only route to a page.
+ * JavaScript disabled, with every public material reachable by a plain link. Nothing here is allowed to become the only route to a page.
  *
  * ── PRIVACY ────────────────────────────────────────────────────────────────
  * The query string is NEVER sent to GA4. A free-text search box is the most
@@ -81,12 +80,7 @@ export type CommandPaletteProps = {
   docs: readonly SearchDoc[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /**
-   * The published jalur, offered in the zero state. Two at launch. Pass them
-   * from the hub rather than hard-coding: an unpublished jalur must be
-   * unrepresentable here exactly as it is everywhere else.
-   */
-  jalur?: readonly PaletteShortcut[];
+  shortcuts?: readonly PaletteShortcut[];
   /**
    * "Tidak ketemu? Tanya langsung ke engineer ACTA →" with the query prefilled.
    * Build the href with `buildLearnWaMessage()` + `buildLearnRef()` in the
@@ -98,16 +92,13 @@ export type CommandPaletteProps = {
   hotkeys?: boolean;
 };
 
-const GLOSSARY_HREF = "/learn/glosarium";
-const ARTICLES_HREF = "/learn#articles";
-
 export function CommandPalette({
   docs,
   open,
   onOpenChange,
-  jalur = [],
+  shortcuts = [],
   askEngineerHref,
-  placeholder = "Cari modul, artikel, atau istilah…",
+  placeholder = "Cari topik atau segmen…",
   hotkeys = true,
 }: CommandPaletteProps) {
   const router = useRouter();
@@ -237,12 +228,12 @@ export function CommandPalette({
 
           <CommandList className="max-h-none flex-1 overflow-y-auto p-1 sm:max-h-[56vh]">
             {!hasQuery ? (
-              <StarterGroups jalur={jalur} go={go} />
+              <StarterGroups shortcuts={shortcuts} go={go} />
             ) : isEmpty ? (
               <ZeroState
                 query={outcome.query}
                 suggestions={outcome.suggestions}
-                jalur={jalur}
+                shortcuts={shortcuts}
                 askEngineerHref={askEngineerHref}
                 onSelectResult={selectResult}
                 go={go}
@@ -280,47 +271,25 @@ export function CommandPalette({
 
 type GoFn = (href: string, event: string, params: Record<string, unknown>) => void;
 
-/** Before anything is typed: the shape of the corpus, not a blank box. */
-function StarterGroups({ jalur, go }: { jalur: readonly PaletteShortcut[]; go: GoFn }) {
+function StarterGroups({ shortcuts, go }: { shortcuts: readonly PaletteShortcut[]; go: GoFn }) {
   return (
-    <>
-      {jalur.length > 0 ? (
-        <CommandGroup heading="Mulai dari jalur">
-          {jalur.map((item) => (
-            <ShortcutItem key={item.href} item={item} go={go} />
-          ))}
-        </CommandGroup>
-      ) : null}
-      <CommandGroup heading="Rujukan cepat">
-        <ShortcutItem
-          item={{ label: "Artikel ruang AV", href: ARTICLES_HREF, hint: "Ruang rapat, auditorium, dan rumah ibadah" }}
-          go={go}
-        />
-        <ShortcutItem
-          item={{ label: "Glosarium istilah AV", href: GLOSSARY_HREF, hint: "RT60, DISCAS, STI, dan lainnya" }}
-          go={go}
-        />
-      </CommandGroup>
-    </>
+    <CommandGroup heading="Pilih segmen">
+      {shortcuts.map(item => <ShortcutItem key={item.href} item={item} go={go} />)}
+    </CommandGroup>
   );
 }
 
-/**
- * The zero-result screen is the most useful screen in the product (§11.5), and
- * the order is deliberate: three near-misses (a typo is the likeliest cause),
- * then the jalur, then the glossary, then a human. Never a bare "no results".
- */
 function ZeroState({
   query,
   suggestions,
-  jalur,
+  shortcuts,
   askEngineerHref,
   onSelectResult,
   go,
 }: {
   query: string;
   suggestions: readonly SearchResult[];
-  jalur: readonly PaletteShortcut[];
+  shortcuts: readonly PaletteShortcut[];
   askEngineerHref?: (query: string) => string;
   onSelectResult: (result: SearchResult) => void;
   go: GoFn;
@@ -347,21 +316,10 @@ function ZeroState({
         </CommandGroup>
       ) : null}
 
-      {jalur.length > 0 ? (
-        <CommandGroup heading="Telusuri jalur">
-          {jalur.map((item) => (
-            <ShortcutItem key={item.href} item={item} go={go} />
-          ))}
-        </CommandGroup>
-      ) : null}
+      <StarterGroups shortcuts={shortcuts} go={go} />
 
-      <CommandGroup heading="Atau">
-        <ShortcutItem
-          item={{ label: "Buka glosarium istilah AV", href: GLOSSARY_HREF }}
-          go={go}
-        />
-        <ShortcutItem item={{ label: "Lihat artikel ruang AV", href: ARTICLES_HREF }} go={go} />
-        {waHref ? (
+      {waHref ? (
+        <CommandGroup heading="Konsultasi">
           <CommandItem
             value="tanya-engineer"
             onSelect={() => {
@@ -370,10 +328,10 @@ function ZeroState({
             }}
             className="min-h-11 cursor-pointer px-2 py-2 text-sm font-medium text-accent-text"
           >
-            Tidak ketemu? Tanya langsung ke engineer ACTA →
+            Tanya langsung ke engineer ACTA →
           </CommandItem>
-        ) : null}
-      </CommandGroup>
+        </CommandGroup>
+      ) : null}
     </>
   );
 }

@@ -1,0 +1,54 @@
+.header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; padding-top:.6rem }
+.brief { font-size:clamp(1rem,1.5vw,1.2rem); margin:.75rem 0 1.5rem; text-wrap:pretty }
+.lab { display:grid; grid-template-columns:minmax(0,1.68fr) minmax(21rem,1fr); gap:clamp(1rem,2.6vw,3rem); align-items:start }
+.visual { min-width:0; background:#202e30; color:#faf7ee; border-radius:4px; overflow:hidden }
+.trace,.segment { display:flex; align-items:stretch; justify-content:center; font-weight:600; font-size:.9rem }
+.segment { border:1px solid hsl(var(--border)); border-radius:4px; padding:2px }
+.trace { background:#182426 }
+.trace button,.segment button { min-height:44px; flex:1 0 auto; padding:.55rem 1rem; transition:background-color .15s ease,color .15s ease }
+.segment button[aria-pressed="true"] { background:hsl(var(--foreground)); color:hsl(var(--background)); border-radius:3px }
+.segment button[aria-pressed="false"]:hover { background:hsl(var(--muted)) }
+.trace button { color:#c4d4d3; border-bottom:2px solid transparent }
+.trace button + button { border-left:1px solid #3c504e }
+.trace button[aria-pressed="true"] { color:#f3b879; border-color:transparent transparent #f3b879 #3c504e }
+.trace button:hover { background:#2d4041 }
+.trace button:focus-visible,.segment button:focus-visible { outline:2px solid hsl(var(--primary)); outline-offset:-3px }
+.path { font-size:.9rem; padding:.7rem 1rem; text-align:center; color:#e0e9e9 }
+.panel { display:grid; gap:1rem; min-width:0 }
+.panel > :empty { display:none }
+.lab .inputs { grid-template-columns:minmax(0,1fr); gap:.72rem }
+.lab .readouts > div { font-size:.8rem; line-height:1.25 }
+.lab .readouts { gap:.45rem }
+.lab .readouts > div > div { aspect-ratio:1.8 }
+.lab .inputs button[aria-pressed="true"]::before { content:"✓" }
+.reason { display:grid; gap:.35rem; font-size:.88rem; font-weight:650 }
+.reason select { width:100%; border:1px solid hsl(var(--border)); background:hsl(var(--background)); color:hsl(var(--foreground)); border-radius:4px; padding:.55rem; min-height:44px }
+@media(max-width:900px) {
+  .lab { grid-template-columns:minmax(0,1fr) }
+  .lab .inputs { grid-template-columns:1fr 1fr }
+  .lab .inputs button { grid-column:1/-1 }
+  .lab select { font-size:1rem }
+}
+@media(max-width:560px) {
+  .header { padding:0; gap:.5rem }
+  .brief { margin:.7rem 0 1rem }
+  .segment { width:100% }
+  .trace button,.segment button { font-size:.81rem; padding:.42rem .25rem }
+  .lab .inputs { grid-template-columns:minmax(0,1fr) }
+  .lab .inputs label { display:grid; grid-template-columns:minmax(0,.86fr) minmax(0,1.38fr); align-items:center; font-size:.8rem }
+  .lab select { padding:.25rem; font-size:.9rem; min-width:0 }
+  .lab .readouts > div > div { display:none }
+  .lab .readouts > div { font-size:.76rem }
+  .lab .panel { gap:.65rem }
+}
+@media(prefers-reduced-motion:reduce) { .trace button,.segment button { transition:none } }
+
+.camera { position:absolute; inset:0; background:center/cover; border-radius:2px }
+.schedule { position:absolute; inset:18% 12%; display:grid; align-content:space-between }
+.schedule i { height:5px; background:currentColor; width:39% }
+.schedule i:nth-child(2) { margin-left:19% }
+.schedule i:nth-child(3) { margin-left:37% }
+.schedule i:nth-child(4) { margin-left:60% }
+.lab .inputs button { background:#243638; color:white }
+.lab .inputs button:hover { background:#375153 }
+.lab .inputs button[aria-pressed="true"] { color:#152321; background:#a0d1be; border-color:#81b49f }

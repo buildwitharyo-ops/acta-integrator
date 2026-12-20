@@ -57,11 +57,11 @@ export function SearchResultRow({ result, badge, className }: SearchResultRowPro
       {/* Not aria-hidden: the badge is the option's kind, and cmdk builds each
           option's accessible name from its content. "PELAJARAN — RT60: …" is a
           better announcement than the bare title. */}
-      <span className="mono-label mt-[0.15rem] shrink-0 rounded-sm border border-border px-1.5 py-1 text-[0.625rem] leading-none text-muted-foreground">
+      <span className="mono-label max-sm:sr-only mt-[0.15rem] shrink-0 rounded-sm border border-border px-1.5 py-1 text-[0.625rem] leading-none text-muted-foreground">
         {badge ?? SEARCH_KIND_BADGE[doc.kind]}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-medium text-foreground">
+        <span className="block whitespace-normal break-words text-sm font-medium text-foreground">
           <Highlighted segments={result.titleSegments} fallback={doc.title} />
         </span>
         {doc.excerpt ? (

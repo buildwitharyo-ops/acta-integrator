@@ -48,6 +48,8 @@ export const SEARCH_KIND_BADGE: Record<SearchKind, string> = {
 
 export type SearchDoc = {
   kind: SearchKind;
+  /** Public Learn segment label, used for exact segment searches. */
+  segment?: string;
   /** Slug within its kind. For a glossary entry this is the anchor. */
   slug: string;
   /** Site-relative destination, ready for `router.push`. */

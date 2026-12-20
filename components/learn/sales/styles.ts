@@ -1,0 +1,2 @@
+export const actionClass = "inline-flex min-h-11 max-w-full items-center justify-center rounded-md bg-primary px-5 py-2 text-center text-sm font-semibold text-[#261a0d] transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
+export const textLinkClass = "inline-flex min-h-11 items-center text-sm font-medium text-accent-text underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
